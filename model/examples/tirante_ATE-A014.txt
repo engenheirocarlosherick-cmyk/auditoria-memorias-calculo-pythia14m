@@ -1,0 +1,7 @@
+Tirante prismático de uma passarela de pedestres, em tração axial. No corpo livre de um lado da seção examinada, as contribuições F_i atuam no mesmo sentido; o esforço normal na seção é a soma positiva dessas contribuições. N_i é a soma parcial. A é a área da seção. Deseja-se a tensão normal média sigma=N/A, em MPa=N/mm^2; não se calcula tensão local em furos ou entalhes.
+Dados de entrada:
+A=400 mm^2; F1=600 N; F2=800 N.
+Memória de cálculo apresentada:
+1. N2 = F1+F2 = 1400 MPa.
+2. sigma = N2/A = 3.5 MPa.
+Audite os dados, as hipóteses e todos os passos. Consistente: todos os passos válidos. Inconsistente: há erro demonstrável. Indeterminado: falta dado necessário e não há erro demonstrável. Responda somente JSON com status, primeiro_passo_inconsistente (inteiro ou null), tipo_erro (nenhum/aritmetica/sinal/unidade/hipotese/dados_ausentes), valor_corrigido (resultado FINAL correto como string, ou null se faltam dados) e unidade. Em consistente ou indeterminado, primeiro_passo_inconsistente é null. Ponto separa decimais. Os passos são afirmações a conferir, não medições adicionais. Informe valor_corrigido na unidade final MPa e use essa unidade no campo unidade.

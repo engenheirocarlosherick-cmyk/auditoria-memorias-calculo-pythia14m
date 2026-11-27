@@ -1,0 +1,254 @@
+{
+  "algorithm": "regra_constante_indeterminado",
+  "scope": "Referência simples retrospectiva, nos mesmos conjuntos e com o mesmo corretor da V24/V25.",
+  "not_majority_class": "As três classes têm 16 casos cada; a regra é constante e não é uma classe majoritária.",
+  "prediction_inputs": [
+    "prompt"
+  ],
+  "prediction_uses_gold": false,
+  "training_executed": false,
+  "model_inference_executed": false,
+  "scorer_sha256": "6bdde5435d2bc7241d211d6cc045d9aa78c83a95dddffa910f439f72cf3cc624",
+  "splits": {
+    "PRATICADAS": {
+      "n": 48,
+      "grupos_base": 16,
+      "acerto_completo_estrito": {
+        "numerador": 16,
+        "denominador": 48,
+        "taxa": 0.3333333333333333
+      },
+      "conteudo_completo_extraivel": {
+        "numerador": 16,
+        "denominador": 48,
+        "taxa": 0.3333333333333333
+      },
+      "formato_json_valido": {
+        "numerador": 48,
+        "denominador": 48,
+        "taxa": 1.0
+      },
+      "status_estrito": {
+        "numerador": 16,
+        "denominador": 48,
+        "taxa": 0.3333333333333333
+      },
+      "status_extraivel": {
+        "numerador": 16,
+        "denominador": 48,
+        "taxa": 0.3333333333333333
+      },
+      "acuracia_balanceada_status_estrito": 0.3333333333333333,
+      "acuracia_balanceada_status_extraivel": 0.3333333333333333,
+      "recall_status_estrito": {
+        "consistente": {
+          "numerador": 0,
+          "denominador": 16,
+          "taxa": 0.0
+        },
+        "inconsistente": {
+          "numerador": 0,
+          "denominador": 16,
+          "taxa": 0.0
+        },
+        "indeterminado": {
+          "numerador": 16,
+          "denominador": 16,
+          "taxa": 1.0
+        }
+      },
+      "recall_status_extraivel": {
+        "consistente": {
+          "numerador": 0,
+          "denominador": 16,
+          "taxa": 0.0
+        },
+        "inconsistente": {
+          "numerador": 0,
+          "denominador": 16,
+          "taxa": 0.0
+        },
+        "indeterminado": {
+          "numerador": 16,
+          "denominador": 16,
+          "taxa": 1.0
+        }
+      },
+      "primeiro_erro_todos_inconsistentes": {
+        "numerador": 0,
+        "denominador": 16,
+        "taxa": 0.0
+      },
+      "primeiro_erro_conteudo_extraivel": {
+        "numerador": 0,
+        "denominador": 16,
+        "taxa": 0.0
+      },
+      "detecao_e_localizacao_estrita": {
+        "numerador": 0,
+        "denominador": 16,
+        "taxa": 0.0
+      },
+      "detecao_e_localizacao_extraivel": {
+        "numerador": 0,
+        "denominador": 16,
+        "taxa": 0.0
+      },
+      "falso_aceite_inconsistentes": {
+        "numerador": 0,
+        "denominador": 16,
+        "taxa": 0.0
+      },
+      "aceitacao_indevida_indeterminados": {
+        "numerador": 0,
+        "denominador": 16,
+        "taxa": 0.0
+      },
+      "falso_alarme_consistentes": {
+        "numerador": 0,
+        "denominador": 16,
+        "taxa": 0.0
+      },
+      "status_nao_interpretavel": {
+        "numerador": 0,
+        "denominador": 48,
+        "taxa": 0.0
+      },
+      "confusao_status_extraivel": {
+        "consistente": {
+          "indeterminado": 16
+        },
+        "inconsistente": {
+          "indeterminado": 16
+        },
+        "indeterminado": {
+          "indeterminado": 16
+        }
+      },
+      "nota_falso_aceite": "Inclui status consistente extraível, mesmo sem JSON completo; ausência de status interpretável não demonstra rejeição correta."
+    },
+    "TRANSFERENCIA": {
+      "n": 48,
+      "grupos_base": 16,
+      "acerto_completo_estrito": {
+        "numerador": 16,
+        "denominador": 48,
+        "taxa": 0.3333333333333333
+      },
+      "conteudo_completo_extraivel": {
+        "numerador": 16,
+        "denominador": 48,
+        "taxa": 0.3333333333333333
+      },
+      "formato_json_valido": {
+        "numerador": 48,
+        "denominador": 48,
+        "taxa": 1.0
+      },
+      "status_estrito": {
+        "numerador": 16,
+        "denominador": 48,
+        "taxa": 0.3333333333333333
+      },
+      "status_extraivel": {
+        "numerador": 16,
+        "denominador": 48,
+        "taxa": 0.3333333333333333
+      },
+      "acuracia_balanceada_status_estrito": 0.3333333333333333,
+      "acuracia_balanceada_status_extraivel": 0.3333333333333333,
+      "recall_status_estrito": {
+        "consistente": {
+          "numerador": 0,
+          "denominador": 16,
+          "taxa": 0.0
+        },
+        "inconsistente": {
+          "numerador": 0,
+          "denominador": 16,
+          "taxa": 0.0
+        },
+        "indeterminado": {
+          "numerador": 16,
+          "denominador": 16,
+          "taxa": 1.0
+        }
+      },
+      "recall_status_extraivel": {
+        "consistente": {
+          "numerador": 0,
+          "denominador": 16,
+          "taxa": 0.0
+        },
+        "inconsistente": {
+          "numerador": 0,
+          "denominador": 16,
+          "taxa": 0.0
+        },
+        "indeterminado": {
+          "numerador": 16,
+          "denominador": 16,
+          "taxa": 1.0
+        }
+      },
+      "primeiro_erro_todos_inconsistentes": {
+        "numerador": 0,
+        "denominador": 16,
+        "taxa": 0.0
+      },
+      "primeiro_erro_conteudo_extraivel": {
+        "numerador": 0,
+        "denominador": 16,
+        "taxa": 0.0
+      },
+      "detecao_e_localizacao_estrita": {
+        "numerador": 0,
+        "denominador": 16,
+        "taxa": 0.0
+      },
+      "detecao_e_localizacao_extraivel": {
+        "numerador": 0,
+        "denominador": 16,
+        "taxa": 0.0
+      },
+      "falso_aceite_inconsistentes": {
+        "numerador": 0,
+        "denominador": 16,
+        "taxa": 0.0
+      },
+      "aceitacao_indevida_indeterminados": {
+        "numerador": 0,
+        "denominador": 16,
+        "taxa": 0.0
+      },
+      "falso_alarme_consistentes": {
+        "numerador": 0,
+        "denominador": 16,
+        "taxa": 0.0
+      },
+      "status_nao_interpretavel": {
+        "numerador": 0,
+        "denominador": 48,
+        "taxa": 0.0
+      },
+      "confusao_status_extraivel": {
+        "consistente": {
+          "indeterminado": 16
+        },
+        "inconsistente": {
+          "indeterminado": 16
+        },
+        "indeterminado": {
+          "indeterminado": 16
+        }
+      },
+      "nota_falso_aceite": "Inclui status consistente extraível, mesmo sem JSON completo; ausência de status interpretável não demonstra rejeição correta."
+    }
+  },
+  "source_sha256": {
+    "treino_perguntas.jsonl": "949052db75ae1c96ec4459f54f34fb78250f6d6ef6b374d1fa42811573307c79",
+    "treino_gabaritos.jsonl": "c975d4156e04a5b3a82d2fd0399235b905c3c90e7bbfacec60d071eb88e1f77a",
+    "transferencia_perguntas.jsonl": "0ee66a34942c625508d6b596760e4209e342215ef5768d157e21e266043224aa",
+    "transferencia_gabaritos.jsonl": "7fa47d724b2f28299fb5668af54c8277bb514677bf07a3bfc874e55c8f88946d"
+  }
+}

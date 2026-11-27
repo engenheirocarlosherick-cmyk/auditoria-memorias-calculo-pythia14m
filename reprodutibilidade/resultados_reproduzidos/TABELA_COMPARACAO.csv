@@ -1,8 +1,0 @@
-﻿registro,audit_complete_n,audit_complete_total,audit_status_correct_n,audit_status_correct_total,detection_and_localization_n,detection_and_localization_total,numeric_value_correct_n,numeric_value_correct_total
-constant_practice,16,48,16,48,0,16,0,32
-v23_practice_before_correction,0,48,0,48,0,16,0,32
-v24_practice,47,48,47,48,15,16,32,32
-v25_round_3_practice,48,48,48,48,16,16,32,32
-constant_monitor,16,48,16,48,0,16,0,32
-v24_monitor,16,48,35,48,4,16,0,32
-v25_monitor,16,48,36,48,4,16,0,32

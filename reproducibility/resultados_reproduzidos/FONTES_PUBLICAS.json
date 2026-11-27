@@ -1,0 +1,177 @@
+[
+  {
+    "name": "RESUMO.json",
+    "drive_id": "1_5FlB-ESNhlhot6UpqCCOzTuvQvGPmhF",
+    "url": "https://drive.google.com/file/d/1_5FlB-ESNhlhot6UpqCCOzTuvQvGPmhF/view?usp=drivesdk",
+    "bytes": 14916,
+    "sha256": "66633e083dc69cbbbb8b30edfbb6e80bf3517bc27220df20add7c7d3fbab9403"
+  },
+  {
+    "name": "SELECAO_V25.json",
+    "drive_id": "1SO3C0HwsbyfTn23YKmiLqbqa1Wzb5s8v",
+    "url": "https://drive.google.com/file/d/1SO3C0HwsbyfTn23YKmiLqbqa1Wzb5s8v/view?usp=drivesdk",
+    "bytes": 1057,
+    "sha256": "4816c951c1685ed3d085e282c6a4f0f5dfee896b817def911cef350c16a2efca"
+  },
+  {
+    "name": "METADADOS.json",
+    "drive_id": "1GuJ1fqpueOzhcy-KFSgUv9TlJBkYOR6T",
+    "url": "https://drive.google.com/file/d/1GuJ1fqpueOzhcy-KFSgUv9TlJBkYOR6T/view?usp=drivesdk",
+    "bytes": 3180,
+    "sha256": "b86583c3eb0faddaa2db21e0a8e0cbcac283d11e182a741a5221cb1833e7deef"
+  },
+  {
+    "name": "AMBIENTE_GPU.json",
+    "drive_id": "16V_5L6STYcb9LYOQ33_xuIpf5Mk1D7xO",
+    "url": "https://drive.google.com/file/d/16V_5L6STYcb9LYOQ33_xuIpf5Mk1D7xO/view?usp=drivesdk",
+    "bytes": 511,
+    "sha256": "dc20e5e403d7304d7b3cd1ec42156741c707543206e76072c44976f847cfd170"
+  },
+  {
+    "name": "CONFIG_CONGELADA.json",
+    "drive_id": "1ZjaB7B1HNkj_UCmrEOQnClKHOFtSl38u",
+    "url": "https://drive.google.com/file/d/1ZjaB7B1HNkj_UCmrEOQnClKHOFtSl38u/view?usp=drivesdk",
+    "bytes": 544,
+    "sha256": "82e5f8f22a5cd3bd08b789c9c30f183e9ebcb4329eb3771bda8236fae0e27c4e"
+  },
+  {
+    "name": "ORIGEM.json",
+    "drive_id": "115PhuCOdNOgRQ3tnN-6TSfcxhrzC9U68",
+    "url": "https://drive.google.com/file/d/115PhuCOdNOgRQ3tnN-6TSfcxhrzC9U68/view?usp=drivesdk",
+    "bytes": 1367,
+    "sha256": "80adc553cce83ae8cf2c5d39e92e7c5f8a4802ca4cff7767fcdf8819c643747d"
+  },
+  {
+    "name": "rodada_0001/PROVENIENCIA.json",
+    "drive_id": "1-0DH3KzYPvT08LlkUsP2oCs87C3xJRa8",
+    "url": "https://drive.google.com/file/d/1-0DH3KzYPvT08LlkUsP2oCs87C3xJRa8/view?usp=drivesdk",
+    "bytes": 2105,
+    "sha256": "17d3a255c78b0ae995bfc762f95b76e3bb3a03d2ee78d3bb05eea638c7a606ee"
+  },
+  {
+    "name": "rodada_0001/PRATICADAS_CORRECAO.jsonl",
+    "drive_id": "1CeL7IUf-sBttPW8YqoBMUookSsdRfLDR",
+    "url": "https://drive.google.com/file/d/1CeL7IUf-sBttPW8YqoBMUookSsdRfLDR/view?usp=drivesdk",
+    "bytes": 31763,
+    "sha256": "752b441778abe27e01781c67b4bf9569bed9732814b6c9626e535c6e938761b2"
+  },
+  {
+    "name": "rodada_0001/PRATICADAS_RESPOSTAS_BRUTAS.jsonl",
+    "drive_id": "1CqM7B4nTfncILi1bnCM7dSsT9jQxnJ-j",
+    "url": "https://drive.google.com/file/d/1CqM7B4nTfncILi1bnCM7dSsT9jQxnJ-j/view?usp=drivesdk",
+    "bytes": 129816,
+    "sha256": "06016b9aff017afbf622800786a345ae85143ba9be8725950751272be562bf38"
+  },
+  {
+    "name": "rodada_0001/ENSINO_PLANEJADO.json",
+    "drive_id": "1WRTHkfoWKW4eYwLKD-qf9DMKsjZgpDnP",
+    "url": "https://drive.google.com/file/d/1WRTHkfoWKW4eYwLKD-qf9DMKsjZgpDnP/view?usp=drivesdk",
+    "bytes": 593,
+    "sha256": "759c29a6a2029d7959b88ec90b500ef4d31a6444e9d5bd0a4f3df3372b29c0de"
+  },
+  {
+    "name": "rodada_0001/PLANO_ENSINO.jsonl",
+    "drive_id": "1EilOaSWoyt0jrCvqtJOxXo0u_9F4YHOB",
+    "url": "https://drive.google.com/file/d/1EilOaSWoyt0jrCvqtJOxXo0u_9F4YHOB/view?usp=drivesdk",
+    "bytes": 25701,
+    "sha256": "c708979728b78022eca0f6846d9237b1cf6ea2596af329c5c6cfec86aa6ec31d"
+  },
+  {
+    "name": "rodada_0002/PROVENIENCIA.json",
+    "drive_id": "1u_yZAqih_kFS4C2LyYEBEXjR_q3u5dzc",
+    "url": "https://drive.google.com/file/d/1u_yZAqih_kFS4C2LyYEBEXjR_q3u5dzc/view?usp=drivesdk",
+    "bytes": 2106,
+    "sha256": "bce748de4376ea368d38313678745b657bb3fee6986ce09429cad34ed09e3ef3"
+  },
+  {
+    "name": "rodada_0002/PRATICADAS_CORRECAO.jsonl",
+    "drive_id": "1HpbFl8M5x0qpXUPY7HfS_E-28nyMM207",
+    "url": "https://drive.google.com/file/d/1HpbFl8M5x0qpXUPY7HfS_E-28nyMM207/view?usp=drivesdk",
+    "bytes": 31763,
+    "sha256": "752b441778abe27e01781c67b4bf9569bed9732814b6c9626e535c6e938761b2"
+  },
+  {
+    "name": "rodada_0002/PRATICADAS_RESPOSTAS_BRUTAS.jsonl",
+    "drive_id": "10BUBKK9JXKjo3RB35IvnTrxNykk_Kgtj",
+    "url": "https://drive.google.com/file/d/10BUBKK9JXKjo3RB35IvnTrxNykk_Kgtj/view?usp=drivesdk",
+    "bytes": 129816,
+    "sha256": "ad9b355739abe8c886ada409aecc5034c401b6006682e4bee99fc019ed0fc492"
+  },
+  {
+    "name": "rodada_0002/ENSINO_PLANEJADO.json",
+    "drive_id": "1T8hmUjKHHOKkN_ZDlF13DE0WHwkm1OcB",
+    "url": "https://drive.google.com/file/d/1T8hmUjKHHOKkN_ZDlF13DE0WHwkm1OcB/view?usp=drivesdk",
+    "bytes": 573,
+    "sha256": "df7fc3ccf9cdf0b9fa79eb875a18bc44e9121150ba5af9f660b3a257bd02968c"
+  },
+  {
+    "name": "rodada_0002/PLANO_ENSINO.jsonl",
+    "drive_id": "1YE6RXAcNPygJP8dkL2F0ZYk0lsY70M6F",
+    "url": "https://drive.google.com/file/d/1YE6RXAcNPygJP8dkL2F0ZYk0lsY70M6F/view?usp=drivesdk",
+    "bytes": 13761,
+    "sha256": "84541c86a9e198992180877bcb540f79b5127319d5ff9b44f0f255d2f93d377a"
+  },
+  {
+    "name": "rodada_0003/PROVENIENCIA.json",
+    "drive_id": "1X-zzQGhjeT7xFwE1B1DOWMbtADzrYkJ-",
+    "url": "https://drive.google.com/file/d/1X-zzQGhjeT7xFwE1B1DOWMbtADzrYkJ-/view?usp=drivesdk",
+    "bytes": 2107,
+    "sha256": "248ff8866c7092a357aaa6b403743dbecce4182a67e00d3e5c0e5c654b0df9ef"
+  },
+  {
+    "name": "rodada_0003/TRANSFERENCIA_METRICAS.json",
+    "drive_id": "1gg49Y5FnuV19S6Xe2VFl3iT3skFtTLpX",
+    "url": "https://drive.google.com/file/d/1gg49Y5FnuV19S6Xe2VFl3iT3skFtTLpX/view?usp=drivesdk",
+    "bytes": 105991,
+    "sha256": "014d99508cda0d13c2fe7626b451bc4099a5782da07785b947fc682d19e536c1"
+  },
+  {
+    "name": "rodada_0003/TRANSFERENCIA_CORRECAO.jsonl",
+    "drive_id": "1H74HgYYHwaiQMUn6ly9L8owNE8DiTZNo",
+    "url": "https://drive.google.com/file/d/1H74HgYYHwaiQMUn6ly9L8owNE8DiTZNo/view?usp=drivesdk",
+    "bytes": 28449,
+    "sha256": "5b1f161cca86db8e6e469499ef4a309b0f2e05f9507b397be595b6a884e4d421"
+  },
+  {
+    "name": "rodada_0003/TRANSFERENCIA_RESPOSTAS_BRUTAS.jsonl",
+    "drive_id": "19CmtoNqxjXNOyFkQRzFoZiv7qEsnGkFp",
+    "url": "https://drive.google.com/file/d/19CmtoNqxjXNOyFkQRzFoZiv7qEsnGkFp/view?usp=drivesdk",
+    "bytes": 119846,
+    "sha256": "db9ab0beedd467ad98f2ac3370c47f2d65956b79d8d6ed675590b84db42928d9"
+  },
+  {
+    "name": "rodada_0003/PRATICADAS_METRICAS.json",
+    "drive_id": "1YWTcEXQ0a10r5r71k0mABI9BzKvWSTr5",
+    "url": "https://drive.google.com/file/d/1YWTcEXQ0a10r5r71k0mABI9BzKvWSTr5/view?usp=drivesdk",
+    "bytes": 102983,
+    "sha256": "175305af4e080df2b5f9423e6477a861cec914cc1868838161d451d19cd60694"
+  },
+  {
+    "name": "rodada_0003/PRATICADAS_CORRECAO.jsonl",
+    "drive_id": "192Qi0LL9Hk8Sy0RfnCr_k70u3hFeNJ8a",
+    "url": "https://drive.google.com/file/d/192Qi0LL9Hk8Sy0RfnCr_k70u3hFeNJ8a/view?usp=drivesdk",
+    "bytes": 31763,
+    "sha256": "752b441778abe27e01781c67b4bf9569bed9732814b6c9626e535c6e938761b2"
+  },
+  {
+    "name": "rodada_0003/PRATICADAS_RESPOSTAS_BRUTAS.jsonl",
+    "drive_id": "1xlKZHGdS19Yu2ydkKIWEPlFNY8RW_cUC",
+    "url": "https://drive.google.com/file/d/1xlKZHGdS19Yu2ydkKIWEPlFNY8RW_cUC/view?usp=drivesdk",
+    "bytes": 129816,
+    "sha256": "94df869ad04d6b07fb7f588db800b8f1202858f9655580068b623ebb075cab1f"
+  },
+  {
+    "name": "rodada_0003/ENSINO_PLANEJADO.json",
+    "drive_id": "1Cih6Y96yr5KE74kBVYBHa0kaoSjDbpVv",
+    "url": "https://drive.google.com/file/d/1Cih6Y96yr5KE74kBVYBHa0kaoSjDbpVv/view?usp=drivesdk",
+    "bytes": 573,
+    "sha256": "459ba7ca9a0b59ed13551c37d6a500e8e64e794f31aee5f4a0d7a5fcd92e4b5c"
+  },
+  {
+    "name": "rodada_0003/PLANO_ENSINO.jsonl",
+    "drive_id": "1ed6nvNgbjN3kQ_lQXet0KIAEpkc1KezC",
+    "url": "https://drive.google.com/file/d/1ed6nvNgbjN3kQ_lQXet0KIAEpkc1KezC/view?usp=drivesdk",
+    "bytes": 13761,
+    "sha256": "e5a7ce0f6fd4e05d8378676ab044a5c7c015a123919fe8a5ad271dbf6ae8b243"
+  }
+]

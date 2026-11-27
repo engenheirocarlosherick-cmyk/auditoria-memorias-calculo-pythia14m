@@ -1,0 +1,25 @@
+Longarina de uma ponte rodoviária, idealizada como viga horizontal com pino em A à esquerda e rolete em B à direita. Peso próprio desprezado; todas as cargas P_i são verticais para baixo, dentro do vão. a_i é a distância de P_i a A. M_i acumula os momentos dessas cargas em A; RB é a reação vertical para cima em B. O equilíbrio fornece RB*L=soma(P_i*a_i).
+Dados de entrada:
+L=30 m; P1=24 kN; a1=13 m; P2=30 kN; a2=18 m; P3=15 kN; a3=23 m; P4=21 kN; a4=28 m; P5=27 kN; a5=6 m; P6=12 kN; a6=11 m; P7=18 kN; a7=16 m; P8=24 kN; a8=21 m; P9=30 kN; a9=26 m; P10=15 kN; a10=4 m; P11=21 kN; a11=9 m; P12=27 kN; a12=14 m; P13=12 kN; a13=19 m; P14=18 kN; a14=24 m; P15=24 kN; a15=2 m; P16=30 kN; a16=7 m; P17=15 kN; a17=12 m; P18=21 kN; a18=17 m; P19=27 kN; a19=22 m.
+Memória de cálculo apresentada:
+1. M1 = P1*a1 = 312 kN*m.
+2. M2 = M1+P2*a2 = 852 kN*m.
+3. M3 = M2+P3*a3 = 1197 kN*m.
+4. M4 = M3+P4*a4 = 1785 kN*m.
+5. M5 = M4+P5*a5 = 1947 kN*m.
+6. M6 = M5+P6*a6 = 2079 kN*m.
+7. M7 = M6+P7*a7 = 2367 kN*m.
+8. M8 = M7+P8*a8 = 2871 kN*m.
+9. M9 = M8+P9*a9 = 3651 kN*m.
+10. M10 = M9+P10*a10 = 3711 kN*m.
+11. M11 = M10+P11*a11 = 3907 kN*m.
+12. M12 = M11+P12*a12 = 4285 kN*m.
+13. M13 = M12+P13*a13 = 4513 kN*m.
+14. M14 = M13+P14*a14 = 4945 kN*m.
+15. M15 = M14+P15*a15 = 4993 kN*m.
+16. M16 = M15+P16*a16 = 5203 kN*m.
+17. M17 = M16+P17*a17 = 5383 kN*m.
+18. M18 = M17+P18*a18 = 5740 kN*m.
+19. M19 = M18+P19*a19 = 6334 kN*m.
+20. RB = M19/L = 3167/15 kN.
+Audite os dados, as hipóteses e todos os passos. Consistente: todos os passos válidos. Inconsistente: há erro demonstrável. Indeterminado: falta dado necessário e não há erro demonstrável. Responda somente JSON com status, primeiro_passo_inconsistente (inteiro ou null), tipo_erro (nenhum/aritmetica/sinal/unidade/hipotese/dados_ausentes), valor_corrigido (resultado FINAL correto como string, ou null se faltam dados) e unidade. Em consistente ou indeterminado, primeiro_passo_inconsistente é null. Ponto separa decimais. Os passos são afirmações a conferir, não medições adicionais. Informe valor_corrigido na unidade final kN e use essa unidade no campo unidade.

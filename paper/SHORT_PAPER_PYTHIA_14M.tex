@@ -1,0 +1,159 @@
+% Fonte LaTeX do short paper, com o mesmo texto do DOCX/PDF de entrega.
+% Compilação: pdflatex -> biber -> pdflatex -> pdflatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,main=brazil]{babel}
+\usepackage{newtxtext,newtxmath}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{graphicx,booktabs,array,amsmath}
+\usepackage{caption}
+\captionsetup{labelsep=period}
+\usepackage[style=apa,backend=biber]{biblatex}
+\addbibresource{references.bib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0.5cm}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1.5em}
+
+\title{\textbf{Auditoria de memórias de cálculo com Pythia-14M em estruturas de transporte}}
+
+\author{Carlos Herick Oliveira da Costa Silva\\[4pt]\small Instituto Militar de Engenharia $\cdot$ Mestrado em Engenharia de Transportes}
+
+\date{27 de novembro de 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Abstract}
+
+\begin{otherlanguage}{english}
+
+Calculation reports for bridges and footbridges can reach a correct final value even when intermediate steps are wrong, so checking only the result is not enough. This short paper asks to what extent a fine-tuned Pythia-14M can identify and locate inconsistencies in technical calculation reports, and how performance varies with data quantity and operation complexity. A synthetic battery covered support reactions, axial stress, elongation and axial stiffness in transportation structures, with chains of 2 to 20 steps. Training used 60 questions (12 conceptual and 48 audits), and another 48 audits monitored development. Each audit requires five fields: status, first wrong step, error type, corrected final value and unit. Supervised fine-tuning with targeted repetition of persistent errors raised fully correct answers on the training set from 1/60 to 60/60, sustained over three consecutive rounds, which confirms the working hypothesis without changing the architecture. On the monitoring audits, the model classified 75\% of the reports correctly, against 33.3\% for a constant baseline, located the first error in 4 of 16 inconsistent cases and returned no correct value in the 32 determined cases. A very small model can learn the audit task it was taught; transfer to new reports remains the open challenge.
+
+\end{otherlanguage}
+
+\noindent\textbf{Keywords:} calculation auditing; small language models; Pythia-14M; transportation structures; error localization.
+
+\section{Introdução}
+
+Pontes, viadutos e passarelas são elos da infraestrutura de transportes cujo desempenho depende de cálculos feitos antes de a obra existir. Esses cálculos ficam registrados em memórias de cálculo: sequências de dados, hipóteses, unidades e operações que levam do carregamento aos esforços, tensões e deslocamentos. Revisá-las é uma etapa essencial do projeto, mas lenta e repetitiva. Há, ainda, uma armadilha conhecida: dois erros podem se compensar e produzir um resultado final correto. Uma revisão que confere apenas o número final deixa essa falha passar. Uma ferramenta de apoio útil precisa dizer se a memória é válida, em que etapa ela deixa de ser e quando faltam dados para concluir.
+
+A verificação de raciocínios passo a passo é um tema ativo em modelos de linguagem. \textcite{cobbe2021verifiers} treinaram verificadores para soluções de problemas matemáticos, e \textcite{lightman2024verify} mostraram vantagens em supervisionar as etapas intermediárias, e não apenas o resultado. O ProcessBench tornou a identificação da primeira etapa incorreta uma tarefa de avaliação, incluindo soluções com resposta final correta apesar de erros no desenvolvimento \parencite{zheng-etal-2025-processbench}, e o Math-Shepherd treinou avaliadores de etapas com supervisão gerada automaticamente \parencite{wang-etal-2024-math}. \textcite{tyen-etal-2024-llms} mostraram que localizar um erro e corrigi-lo são capacidades distintas. Esses trabalhos justificam avaliar separadamente a classificação, a localização e a correção numérica.
+
+Na engenharia estrutural, \textcite{liu2026structural_analysis} propuseram um agente baseado em modelo de linguagem que gera e executa código no OpenSeesPy para analisar vigas. Naquele caso, o cálculo é delegado a um programa. Aqui, o objeto é a própria resposta do modelo diante de uma memória já escrita, e o programa externo serve apenas para corrigi-la, o que impede comparar diretamente os percentuais dos dois estudos. Permanece em aberto se um modelo muito pequeno, treinável em uma GPU de uso pessoal e executável localmente, consegue aprender essa tarefa de auditoria.
+
+O Pythia foi escolhido por ser uma família aberta e documentada para estudos de treinamento \parencite{biderman2023pythia}. A variante de 14 milhões de parâmetros \parencite{eleutheraiPythia14m} é pequena o bastante para ser ajustada em minutos e executada sem infraestrutura especializada. Como o desempenho de modelos de linguagem pode cair quando apenas os valores numéricos de um problema mudam \parencite{mirzadeh2025gsmsymbolic}, e como a mistura entre dados de treino e de avaliação infla os resultados \parencite{kapoor2023leakage}, o estudo separa as perguntas ensinadas de um conjunto de acompanhamento.
+
+A pergunta de pesquisa é: “Em que medida o Pythia-14M ajustado consegue identificar e localizar inconsistências em memórias de cálculo técnico-científicas, e como o desempenho varia com a quantidade de dados e a complexidade das operações?”. A formulação é genérica; neste experimento, ela é aplicada a memórias sintéticas de estruturas de transporte, com erros controlados, sem representar o dimensionamento ou a inspeção de uma obra específica.
+
+A hipótese de trabalho é que o Pythia-14M, ajustado por treinamento supervisionado com memórias e gabaritos, aprende a classificar, localizar e corrigir as inconsistências das memórias ensinadas, sem alteração de arquitetura ou de tamanho. Trata-se de uma hipótese de trabalho de caráter técnico-operacional, isto é, de viabilidade: ela não é testada por inferência estatística, mas por um critério de aceitação fixado como meta do treinamento, de 60 respostas completas corretas em três rodadas consecutivas. A lógica é a de uma prova de carga, em que a estrutura atende ou não ao critério previsto. O desempenho em memórias não ensinadas e sua variação com a extensão das memórias foram tratados como questão exploratória, de caráter descritivo.
+
+As contribuições são quatro: uma bateria sintética de auditoria com quatro famílias de cálculo estrutural e gabaritos verificáveis; um Pythia-14M ajustado que cumpre o critério de aceitação no conjunto ensinado; uma avaliação que separa classificação, localização e valor numérico, revelando em que ponto a transferência falha; e um repositório público com dados, corretor, pesos e scripts de reprodução.
+
+\section{Dados e métodos}
+
+A bateria foi construída no projeto para representar quatro famílias de cálculo de estruturas de transporte: reação de apoio de uma longarina de ponte rodoviária, tensão normal em tirante de passarela, alongamento de uma barra de ligação dividida em trechos e rigidez axial de contraventamento. Os exemplos são sintéticos, sem medições de campo ou dados de obras reais, o que permite controlar exatamente quais informações aparecem e onde está cada erro. O conjunto de treinamento tem 60 perguntas: 12 conceituais, sobre equilíbrio, apoios, unidades e critérios de conferência, e 48 auditorias. As duas campanhas analisadas, denominadas V24 e V25, foram executadas em 12 de novembro de 2026.
+
+Cada família possui memórias com 2, 5, 10 e 20 etapas, e cada combinação aparece em três versões: consistente, inconsistente e indeterminada por falta de um dado necessário. As 48 auditorias formam, portanto, 16 grupos de três variantes. O conjunto de acompanhamento reúne outras 48 auditorias das mesmas famílias, com outros valores e outras posições de erro. Ele foi avaliado repetidamente durante o desenvolvimento, mas suas respostas não foram usadas para atualizar parâmetros, escolher exemplos de reforço, selecionar a versão final ou encerrar o treinamento. Por isso, é tratado como acompanhamento, e não como teste final; o teste final reservado permaneceu sem uso.
+
+O número de etapas foi registrado separadamente do número de entradas e de operações. As memórias de duas etapas têm de três a seis entradas; as de vinte, de 21 a 42. O número de operações varia de 2 a 79, conforme a família e a extensão. Como esses fatores mudam juntos, seus efeitos não podem ser isolados. Além disso, as 60 perguntas únicas de treinamento permaneceram fixas: repetir uma pergunta aumenta o número de apresentações ao modelo, mas não a variedade de situações ensinadas.
+
+Cada enunciado informa a idealização física, os dados, as unidades e a sequência de cálculos, e termina com a instrução de auditar dados, hipóteses e passos. Os erros introduzidos são de aritmética, sinal, unidade ou hipótese; nos casos indeterminados, um dado necessário é omitido. Os gabaritos foram obtidos por cálculo determinístico, com conferência aritmética e dimensional. A resposta pedida é um objeto JSON com cinco campos: classificação da memória, primeira etapa incorreta, tipo de erro, valor final corrigido e unidade. O formato fixo permite a correção automática, e um identificador único liga cada pergunta ao seu gabarito e à resposta registrada, o que permite rastrear a origem dos exemplos mostrados nas figuras.
+
+O Pythia-14M possui 14.067.712 parâmetros, seis camadas, dimensão interna de 128 e quatro cabeças de atenção. Seu vocabulário contém 50.304 tokens, os fragmentos de texto processados pelo modelo, e o contexto comporta até 2.048 deles, conforme a configuração documentada \parencite{eleutheraiPythia14m}. O ponto de partida, denominado V23, já havia sido adaptado em etapas anteriores do projeto e não corresponde ao modelo original. Arquitetura, vocabulário e contexto foram mantidos em todas as campanhas.
+
+Na V24, o ajuste supervisionado apresentou enunciados e respostas de referência e reapresentou os exemplos que o modelo errava. A função de perda considerou apenas os tokens da resposta e o marcador de término; o enunciado forneceu o contexto, mas foi excluído desse cálculo. Foram usadas duas passagens por rodada, lote efetivo de quatro exemplos e taxa inicial de aprendizado de 0,00005, reduzida quando o desempenho deixava de melhorar. A execução terminou no limite de quarenta rodadas.
+
+A V25 partiu da melhor versão salva da V24 e mudou a organização do ensino. As três variantes de cada grupo passaram a ser apresentadas juntas, com lote efetivo de três exemplos, e os grupos com erros persistentes continuaram sendo reapresentados até acertarem em três avaliações seguidas. O otimizador AdamW foi reiniciado, com taxa inicial de aprendizado de 0,00001. Como essas mudanças ocorreram ao mesmo tempo, a comparação avalia o conjunto delas. O treinamento só se encerrava ao cumprir o critério de aceitação da hipótese: 60 respostas completas corretas em três rodadas consecutivas, com novas atualizações entre as avaliações.
+
+O treinamento foi executado em uma GPU RTX 4070 Ti, com Python 3.13.7, PyTorch 2.11.0 e CUDA 12.8. A geração escolheu o token mais provável a cada passo, em ponto flutuante de 32 bits (FP32), com limite de 192 novos tokens. Os registros preservam configurações, respostas brutas e identificadores dos arquivos de pesos. As métricas deste artigo foram recalculadas a partir das respostas salvas. Na preparação do repositório público, o modelo publicado foi executado novamente nas 108 perguntas avaliadas na rodada final e reproduziu todas as respostas registradas. ChatGPT e Claude apoiaram a programação da análise.
+
+Como linha de base, adotou-se uma regra constante que responde sempre “indeterminado”, com etapa e valor nulos, erro por falta de dados e a unidade pedida no enunciado, sem consultar o gabarito. Modelo e regra foram avaliados nas mesmas 48 auditorias de cada conjunto, com quatro métricas. A classificação exige JSON válido e classe correta. A detecção com localização exige, além disso, a primeira etapa errada correta, nas 16 memórias inconsistentes. A resposta completa exige os cinco campos corretos. O valor numérico é avaliado nos 32 casos determinados. Esses denominadores são mantidos em todas as comparações.
+
+\section{Resultados}
+
+A Figura 1 mostra a evolução das respostas completas. O ponto de partida V23 acertava uma das 60 perguntas e não produzia o formato exigido nas auditorias. Na V24, o total subiu rapidamente para 59/60 na rodada 11 e ficou estagnado nesse patamar entre as rodadas 15 e 40: o erro restante alternava entre duas memórias de alongamento quase iguais, uma consistente e outra com unidade incorreta. A V25 superou esse impasse e atingiu 60/60 após 84 atualizações, mantendo o resultado após 130 e 176 atualizações acumuladas, em três versões salvas distintas da mesma execução. O critério de aceitação foi cumprido, e a hipótese de trabalho se confirmou no conjunto ensinado.
+
+O custo computacional foi baixo. O refinamento V25 durou cerca de quatro minutos e seis segundos, com 528 apresentações de exemplos. As duas campanhas somaram 1.722 atualizações e 6.644 apresentações em aproximadamente 43 minutos e 38 segundos, incluindo avaliações e operações com arquivos. Esses números contam repetições, e não perguntas diferentes, e excluem o treinamento anterior à V24. A execução do modelo treinado é ainda mais rápida: as 108 respostas da rodada final foram regeneradas em cerca de cinco segundos na mesma GPU.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=16cm]{figures/EVOLUCAO_V24_V25.png}
+\caption{Evolução dos acertos durante o treinamento.}
+{\small Fonte: registros V24 e V25. As séries mostram respostas completas em 60 perguntas praticadas e 48 de acompanhamento. A faixa final identifica a V25.}
+\end{figure}
+
+A Tabela 1 resume as auditorias. No conjunto ensinado, a V25 acertou as 48 memórias em todas as métricas, além das 12 perguntas conceituais. No acompanhamento, a classificação foi correta em 36 das 48 memórias (75\%), contra 16 (33,3\%) da regra constante: o modelo distingue memórias consistentes, inconsistentes e indeterminadas muito melhor do que a linha de base. Essa vantagem, porém, não chegou ao cálculo. As respostas completas ficaram em 16/48, o mesmo valor da regra, porque correspondem justamente aos 16 casos indeterminados, e nenhum dos 32 valores numéricos determinados foi acertado.
+
+\begin{table}[htbp]\centering
+\caption{Resultados nas 48 auditorias de cada conjunto.}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr4.15cm-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr2.7cm-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr3.35cm-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr2.9cm-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr2.9cm-2\tabcolsep\relax}}
+\toprule
+\textbf{Conjunto e versão} & \textbf{Classificação /48} & \textbf{Detecção e localização /16} & \textbf{Resposta completa /48} & \textbf{Valor numérico /32} \\ \midrule
+Treinamento - V23 & 0/48 & 0/16 & 0/48 & 0/32 \\
+Treinamento - regra & 16/48 & 0/16 & 16/48 & 0/32 \\
+Treinamento - V24 & 47/48 & 15/16 & 47/48 & 32/32 \\
+Treinamento - V25 & 48/48 & 16/16 & 48/48 & 32/32 \\
+Acompanhamento - regra & 16/48 & 0/16 & 16/48 & 0/32 \\
+Acompanhamento - V24 & 35/48 & 4/16 & 16/48 & 0/32 \\
+Acompanhamento - V25 & 36/48 & 4/16 & 16/48 & 0/32 \\
+\bottomrule\end{tabular}
+\par\smallskip{\small Fonte: respostas registradas e programa de correção. A regra responde sempre “indeterminado”. As 12 perguntas conceituais não integram a tabela. A localização é avaliada entre 16 memórias inconsistentes; o cálculo numérico, entre 32 determinadas.}
+\end{table}
+
+O detalhamento mostra em que ponto a auditoria se interrompe. Das 16 memórias inconsistentes do acompanhamento, oito foram reconhecidas como erradas, mas apenas quatro tiveram a primeira etapa incorreta localizada; as outras oito foram aceitas como consistentes. Das 16 consistentes, 12 foram classificadas corretamente, e todas as 16 indeterminadas foram reconhecidas. Apenas um caso reuniu classificação, localização e tipo de erro corretos. Como discutido por \textcite{tyen-etal-2024-llms}, perceber que algo está errado, apontar onde e informar o valor correto são tarefas diferentes. Na revisão de uma memória, saber que existe uma inconsistência ainda deixa em aberto qual operação deve ser corrigida e qual é o resultado certo.
+
+A Figura 2 relaciona o desempenho à extensão da memória. Nas perguntas ensinadas, a V25 localizou os erros em todas as extensões. No acompanhamento, localizou três de quatro erros nas memórias de duas etapas, um de quatro nas de cinco e nenhum nas de dez e vinte etapas, enquanto a classificação geral variou sem tendência clara (8/12, 9/12, 10/12 e 9/12). A queda na localização sugere que memórias longas são o principal desafio. Com apenas quatro casos inconsistentes por nível e outras características variando junto, porém, o resultado é descritivo e não isola um efeito causal da extensão.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=16cm]{figures/FIGURA_2_COMPLEXIDADE.png}
+\caption{Classificação e localização do erro por número de etapas.}
+{\small Fonte: respostas V25. Cada nível contém 12 auditorias, das quais quatro são inconsistentes. Dados de entrada, operações e tipos de erro também variam entre os níveis.}
+\end{figure}
+
+A Figura 3 ilustra um acerto e uma falha na mesma família. Na auditoria ensinada ATE-A011, com vinte etapas, 39 entradas e 38 operações, o passo 5 deveria somar 825 + 25 $\times$ 19 = 1.300 kN$\cdot$m, mas declara 1.307 kN$\cdot$m. A diferença se propaga pelas etapas seguintes, e ainda assim o último passo apresenta o valor correto de 197,75 kN, incompatível com o momento acumulado declarado. A V25 classificou a memória como inconsistente, apontou o passo 5 e manteve o valor final, distinguindo o erro intermediário do resultado numérico.
+
+O contraste é o caso de acompanhamento V24-T011, da mesma família e extensão, com outros valores e sem a mesma compensação final. A primeira falha está no passo 11, e o valor correto é 210,9 kN. A V25 declarou a memória consistente e respondeu 197,75 kN, o número do caso ensinado. A falha ocorre fora do conjunto praticado, mas não pode ser atribuída apenas à troca dos números, porque outras características do enunciado também mudaram.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=16cm]{figures/FIGURA_3_AUDITORIA_PONTE.png}
+\caption{Auditoria de uma longarina e contraste com outro caso de acompanhamento.}
+{\small Fonte: casos ATE-A011 e V24-T011, respostas V25 e gabaritos. Os enunciados aparecem em recortes identificados. A conferência externa foi calculada separadamente da resposta do modelo.}
+\end{figure}
+
+A Figura 4 mostra o que a V25 aprendeu em relação à V24. Na memória ATE-A035, de uma barra de passarela com vinte trechos, o passo 15 registra o alongamento acumulado como 3,23 N, quando a grandeza é um comprimento e deveria ser expressa em milímetros. A V24 já fornecia o valor final correto, 3,9 mm, mas aceitava a memória como consistente; a V25 passou a apontar o erro de unidade no passo 15. Esse exemplo e o da ponte ilustram a diferença entre acertar o número final e validar as etapas, discutida por \textcite{lightman2024verify} e \textcite{zheng-etal-2025-processbench}.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=16cm]{figures/FIGURA_4_AUDITORIA_PASSARELA.png}
+\caption{Erro de unidade identificado após o refinamento.}
+{\small Fonte: ATE-A035, respostas finais V24 e V25 e gabarito. O recorte preserva os valores originais. O resultado final de 3,9 mm é distinto do alongamento acumulado de 3,23 mm no passo 15.}
+\end{figure}
+
+A repetição de 197,75 kN não é um caso isolado: em 18 dos 32 casos numéricos de acompanhamento, a saída repetiu o valor do exemplo ensinado correspondente. O padrão é compatível com a reutilização de respostas memorizadas, embora não revele o mecanismo interno. Como a variedade de perguntas ficou fixa, as mudanças de treinamento ocorreram juntas e houve uma única trajetória, sem repetições independentes, esses resultados delimitam a interpretação dos ganhos e indicam o que avaliar a seguir.
+
+\section{Conclusões}
+
+O estudo mostra que um modelo de linguagem muito pequeno pode aprender a tarefa de auditoria que lhe foi ensinada. Sem mudar arquitetura nem tamanho, o Pythia-14M passou de uma para sessenta respostas completas corretas e manteve esse resultado em três rodadas consecutivas, confirmando a hipótese de trabalho. Nas auditorias ensinadas, ele reconheceu as inconsistências, localizou o primeiro erro e forneceu o valor final, inclusive quando dois erros se compensavam e quando a falha era apenas de unidade. O custo foi inferior a uma hora em uma GPU de uso pessoal.
+
+A questão exploratória teve resposta mais modesta. Em memórias não ensinadas das mesmas famílias, o modelo classificou corretamente 75\% dos casos, bem acima da linha de base, mas localizou o primeiro erro em apenas quatro dos 16 casos inconsistentes, não acertou nenhum dos 32 valores numéricos e tendeu a repetir resultados memorizados. A localização caiu com a extensão das memórias, sem que esse efeito pudesse ser isolado. A pergunta de pesquisa foi, portanto, respondida parcialmente: o modelo aprende a reconhecer situações, mas ainda não generaliza o cálculo.
+
+As conclusões se limitam a exemplos sintéticos, grupos relacionados, um conjunto fixo de perguntas e uma única trajetória de treinamento, com acompanhamento observado durante o desenvolvimento. O estudo não mede o efeito de ampliar a quantidade ou a diversidade dos dados, nem separa a contribuição de cada mudança introduzida na V25. Também não avalia memórias redigidas por engenheiros, com formatos, notações e omissões mais variados do que os da bateria sintética.
+
+Para a engenharia de transportes, o resultado aponta um caminho concreto: assistentes de revisão leves, executáveis localmente, especializados em verificar etapas e combinados a um programa que refaça as contas. Os próximos passos são ampliar a variedade das memórias ensinadas, variar separadamente extensão, dados e tipo de erro, usar o teste reservado e avaliar memórias reais de pontes e passarelas, medindo também o ganho de tempo para o engenheiro revisor. Dados, corretor, pesos e scripts estão públicos para que esses passos possam ser conferidos e continuados.
+
+\section*{Disponibilidade de código e dados}
+
+Dados, código e pesos estão disponíveis no repositório público \url{https://github.com/engenheirocarlosherick-cmyk/auditoria-memorias-calculo-pythia14m}. O repositório reúne a bateria sintética com gabaritos, as respostas registradas das campanhas V23, V24 e V25, o programa de correção, a regra de referência, o script que recalcula todas as métricas sem novo treinamento e o script que executa o modelo ajustado. Os pesos da V25 (SHA-256 e0e2dcb7\ldots{}2c623) estão na seção Releases. O código é distribuído sob licença MIT; dados e textos, sob CC BY 4.0.
+
+\section*{Declaração de uso de IA}
+
+ChatGPT (OpenAI) e Claude (Anthropic) apoiaram a organização dos dados, a programação, a análise das respostas, a busca bibliográfica, a revisão do texto e a preparação das figuras e do repositório. Os treinamentos foram executados pelo autor em sua GPU. As métricas foram recalculadas a partir dos registros, as respostas do modelo publicado foram regeneradas e comparadas com as registradas, e as referências foram conferidas em fontes primárias. A formulação do problema, as decisões metodológicas, a revisão final das interpretações e a responsabilidade pelo conteúdo cabem ao autor. As ferramentas não são autoras do trabalho.
+
+\printbibliography[title={Referências}]
+
+\end{document}
