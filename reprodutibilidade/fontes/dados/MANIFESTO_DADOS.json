@@ -1,0 +1,71 @@
+{
+  "schema": "transportes-repeticao-supervisionada-v24-1",
+  "data_preparacao": "2026-11-12",
+  "problemática_preservada": "Em que medida o Pythia-14M ajustado consegue identificar e localizar inconsistências em memórias de cálculo técnico-científicas, e como o desempenho varia com a quantidade de dados e a complexidade das operações?",
+  "baseline_preservado": "DIAG_20261112T102357_dd5f56",
+  "mudanca_de_uso_autorizada": {
+    "antes": "60 perguntas de diagnóstico de desenvolvimento, sem treino V24",
+    "agora": "As mesmas 60 perguntas e respectivos gabaritos integram o treino corretivo por solicitação do usuário.",
+    "rotulo_metricas": "TREINO_PRATICADO",
+    "consequencia": "Acertos posteriores nesses itens medem aprendizagem/retenção no conjunto praticado, não generalização independente."
+  },
+  "treino": {
+    "perguntas": 60,
+    "conceitos": 12,
+    "auditorias": 48,
+    "grupos_auditoria": 16,
+    "respostas_erradas_como_alvo": false,
+    "prompts_originais_preservados": true,
+    "explicacoes": 60,
+    "formato_alvo_auditoria": [
+      "status",
+      "primeiro_passo_inconsistente",
+      "tipo_erro",
+      "valor_corrigido",
+      "unidade"
+    ]
+  },
+  "transferencia": {
+    "perguntas": 48,
+    "grupos": 16,
+    "classes": {
+      "consistente": 16,
+      "inconsistente": 16,
+      "indeterminado": 16
+    },
+    "familias": [
+      "reacao_apoio",
+      "tensao_axial",
+      "alongamento_serie",
+      "rigidez_axial"
+    ],
+    "passos": [
+      2,
+      5,
+      10,
+      20
+    ],
+    "uso_gradiente": false,
+    "uso_selecao_checkpoint": false,
+    "uso_parada": false,
+    "limite": "Variação numérica na mesma gramática; observação de desenvolvimento, não teste final."
+  },
+  "independencia": "Três variantes por raiz. Reamostrar/contar por grupo; 48 linhas não são 48 situações independentes.",
+  "fontes_sha256": {
+    "banco/questions.jsonl": "aebc12772bda46da15f71e1c2c78ec9195ab6f859b09e7f995905570ce0c639c",
+    "banco/gabaritos.jsonl": "c975d4156e04a5b3a82d2fd0399235b905c3c90e7bbfacec60d071eb88e1f77a",
+    "banco/construir_banco.py": "7f8c9999a3d2735fe2f992c2ddb7d9b9afcb1a4b239f53047a1b310ad0babca6",
+    "banco/verificar_banco.py": "59cc3326169793cdc33f537c88c3d1e0c55e0695f746eb77af0154939f9623b9",
+    "avaliacao.py": "6bdde5435d2bc7241d211d6cc045d9aa78c83a95dddffa910f439f72cf3cc624"
+  },
+  "files_sha256": {
+    "treino_repeticao.jsonl": "862c0636b4b872ab60421db0f678b02e5931b7b0cb91db906f36018af4afe36a",
+    "treino_perguntas.jsonl": "949052db75ae1c96ec4459f54f34fb78250f6d6ef6b374d1fa42811573307c79",
+    "treino_gabaritos.jsonl": "c975d4156e04a5b3a82d2fd0399235b905c3c90e7bbfacec60d071eb88e1f77a",
+    "transferencia_perguntas.jsonl": "0ee66a34942c625508d6b596760e4209e342215ef5768d157e21e266043224aa",
+    "transferencia_gabaritos.jsonl": "7fa47d724b2f28299fb5668af54c8277bb514677bf07a3bfc874e55c8f88946d"
+  },
+  "teste_reservado_aberto": false,
+  "treino_executado_na_preparacao": false,
+  "inferencia_executada_na_preparacao": false
+}

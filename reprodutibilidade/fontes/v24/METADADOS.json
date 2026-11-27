@@ -1,0 +1,60 @@
+{
+  "signature": "2f7129ce73b75961ae95f43d403789fe0ff9668efd84a36c055797b533e5f2d3",
+  "fingerprint": {
+    "schema": "loop-v24-fingerprint-1",
+    "origin_sha256": "b8899ff810d985b8b22c5ed5e6d7e03000bcad49b9de7539b7879c27b7922f40",
+    "config": {
+      "schema": "treino-corretivo-v24-1",
+      "seed": 1427,
+      "max_rounds": 40,
+      "max_hours": 6.0,
+      "epochs_per_round": 2,
+      "effective_batch_size": 4,
+      "microbatch_size": 1,
+      "learning_rate": 5e-05,
+      "min_learning_rate": 1e-05,
+      "lr_factor": 0.5,
+      "patience_rounds": 4,
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "goal_consecutive_rounds": 3,
+      "reinforce_wrong_copies": 2,
+      "explanation_copies": 1,
+      "checkpoint_every_updates": 20,
+      "max_new_tokens": 192,
+      "projection_chunk": 128,
+      "precision": "fp32"
+    },
+    "dependencies": {
+      "v23_code_sha256": "a72e3f5462e6cceb4ccc9539fc74bfdebb368799b20ad770f43c69800d4bb622",
+      "scorer_sha256": "6bdde5435d2bc7241d211d6cc045d9aa78c83a95dddffa910f439f72cf3cc624",
+      "runtime_provenance_sha256": "bce6684a821d2f28ea02398de3d51f2386b1cf657c95b7c38911b9364b232eba"
+    },
+    "data_files": {
+      "treino_repeticao.jsonl": "862c0636b4b872ab60421db0f678b02e5931b7b0cb91db906f36018af4afe36a",
+      "transferencia_perguntas.jsonl": "0ee66a34942c625508d6b596760e4209e342215ef5768d157e21e266043224aa",
+      "transferencia_gabaritos.jsonl": "7fa47d724b2f28299fb5668af54c8277bb514677bf07a3bfc874e55c8f88946d"
+    },
+    "code_files": {
+      "executar_treino.py": "1a1ffc3bd3649a7073cb10fbc3c65dce6aa4896b886433682aa6f64de745335d",
+      "loop_v24/__init__.py": "50926534fcfbeb93b304afe5cde727eda05fd94c0a6194f8d2c304ace742d00d",
+      "loop_v24/backend.py": "0c93ffe93e58a648a4e936127fe2d4c23d9326ae3bb107e0c71af34b8d903b7a",
+      "loop_v24/cli.py": "1e68d4f8d462227a12df1b991b88231cb9bf00ada238f2924d800e6376136055",
+      "loop_v24/common.py": "92fcc626ead1c77f204f31cd7fa2effe68a66ea20d2ad8796d0942832e442b26",
+      "loop_v24/controller.py": "273aef2873c1bea6777cab92afc079b79e6ccf67f8deb7963b6cc2fd63e19f52",
+      "loop_v24/engine.py": "d2918133bad1b22493791b4915607baf34ad1edfe676618a643933a71ffb6cbd",
+      "loop_v24/reporting.py": "d72c4145e1206b26c2588f132f9b1e0cc5abc7ac633ec07eef38a6cabfe096e2"
+    },
+    "practice_use": "TREINO_PRATICADO",
+    "transfer_use": "MONITOR_TRANSFERENCIA_DESENVOLVIMENTO"
+  },
+  "created_at": "2026-11-12T11:39:32-03:00",
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "problem_unchanged": true,
+  "practice_count": 60,
+  "monitor_count": 48,
+  "authorization": "Usuário solicitou correção e treino em loop nas mesmas perguntas.",
+  "practice_use": "TREINO_PRATICADO",
+  "final_test_opened": false
+}

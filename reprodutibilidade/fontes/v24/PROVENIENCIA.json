@@ -1,0 +1,80 @@
+{
+  "signature": "2f7129ce73b75961ae95f43d403789fe0ff9668efd84a36c055797b533e5f2d3",
+  "snapshot": {
+    "path": "G:\\Meu Drive\\MACHINE LEARNING\\23_TREINO_CORRETIVO_TRANSPORTES_V24\\execucoes\\V24_20261112T113931_1fe50c\\pesos\\rodada_0040_29953bf3ac.safetensors",
+    "sha256": "3d1f66685a551abdbd08a2c015ac036f73c465dcdd5f1e96f1df48047950698b",
+    "parameters": 14067712,
+    "tokenizer_sha256": "d4c0d99d84af59e9126913fafe5210822963e9a3065ee43e6833b358b0c2f825",
+    "config_sha256": "297261664f04a36dbd37bc3ab9b515f7e2b812fa2b08939d181d939ede477adf",
+    "origin_checkpoint_sha256": "b8899ff810d985b8b22c5ed5e6d7e03000bcad49b9de7539b7879c27b7922f40"
+  },
+  "round": 40,
+  "global_step": 1546,
+  "practice": {
+    "n": 60,
+    "complete": 59,
+    "concept_n": 12,
+    "concept_complete": 12,
+    "audit_n": 48,
+    "audit_complete": 47,
+    "format_valid": 48,
+    "status_correct": 47,
+    "facets_correct": 249,
+    "wrong_ids": [
+      "ATE-A035"
+    ],
+    "nll": 0.000651802257016243
+  },
+  "transfer": {
+    "n": 48,
+    "complete": 16,
+    "concept_n": 0,
+    "concept_complete": 0,
+    "audit_n": 48,
+    "audit_complete": 16,
+    "format_valid": 48,
+    "status_correct": 35,
+    "facets_correct": 163,
+    "wrong_ids": [
+      "V24-T001",
+      "V24-T002",
+      "V24-T004",
+      "V24-T005",
+      "V24-T007",
+      "V24-T008",
+      "V24-T010",
+      "V24-T011",
+      "V24-T013",
+      "V24-T014",
+      "V24-T016",
+      "V24-T017",
+      "V24-T019",
+      "V24-T020",
+      "V24-T022",
+      "V24-T023",
+      "V24-T025",
+      "V24-T026",
+      "V24-T028",
+      "V24-T029",
+      "V24-T031",
+      "V24-T032",
+      "V24-T034",
+      "V24-T035",
+      "V24-T037",
+      "V24-T038",
+      "V24-T040",
+      "V24-T041",
+      "V24-T043",
+      "V24-T044",
+      "V24-T046",
+      "V24-T047"
+    ],
+    "nll": null
+  },
+  "transfer_used_for_selection": false,
+  "answers_sha256": {
+    "PRATICADAS": "c33074ee4c678e3028e56854d784122a7ee2352a546e767a5e81745ffa74dfd4",
+    "TRANSFERENCIA": "83bdad6809dcfc44fd3936efe4fbf0d8ff9b728597ef95ab79529cbd5abaef25"
+  },
+  "completed_at": "2026-11-12T12:19:07-03:00"
+}

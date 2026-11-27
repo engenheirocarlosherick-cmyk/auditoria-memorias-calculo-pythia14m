@@ -1,0 +1,64 @@
+{
+  "signature": "05f73a76a1b056e0cd5d41951d02c64e6209ef7a5d9708b93c5c7312ce2aae88",
+  "fingerprint": {
+    "schema": "loop-v25-fingerprint-1",
+    "origin_sha256": "3d1f66685a551abdbd08a2c015ac036f73c465dcdd5f1e96f1df48047950698b",
+    "ancestor_sha256": "b8899ff810d985b8b22c5ed5e6d7e03000bcad49b9de7539b7879c27b7922f40",
+    "config": {
+      "schema": "refino-grupos-v25-1",
+      "seed": 1427,
+      "max_rounds": 40,
+      "max_hours": 6.0,
+      "epochs_per_round": 2,
+      "effective_batch_size": 3,
+      "microbatch_size": 1,
+      "learning_rate": 1e-05,
+      "min_learning_rate": 2e-06,
+      "lr_factor": 0.5,
+      "patience_rounds": 4,
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "goal_consecutive_rounds": 3,
+      "explanation_copies": 1,
+      "checkpoint_every_updates": 20,
+      "max_new_tokens": 192,
+      "projection_chunk": 128,
+      "precision": "fp32",
+      "reinforce_group_copies": 2,
+      "group_release_rounds": 3
+    },
+    "dependencies": {
+      "v23_code_sha256": "a72e3f5462e6cceb4ccc9539fc74bfdebb368799b20ad770f43c69800d4bb622",
+      "scorer_sha256": "6bdde5435d2bc7241d211d6cc045d9aa78c83a95dddffa910f439f72cf3cc624",
+      "runtime_provenance_sha256": "bce6684a821d2f28ea02398de3d51f2386b1cf657c95b7c38911b9364b232eba",
+      "v24_signature": "2f7129ce73b75961ae95f43d403789fe0ff9668efd84a36c055797b533e5f2d3"
+    },
+    "data_files": {
+      "treino_repeticao.jsonl": "862c0636b4b872ab60421db0f678b02e5931b7b0cb91db906f36018af4afe36a",
+      "transferencia_perguntas.jsonl": "0ee66a34942c625508d6b596760e4209e342215ef5768d157e21e266043224aa",
+      "transferencia_gabaritos.jsonl": "7fa47d724b2f28299fb5668af54c8277bb514677bf07a3bfc874e55c8f88946d"
+    },
+    "code_files": {
+      "executar_treino.py": "36d2b15c71709a00e1e61d472f1d8a6daa793d746c438f7ef4b0265aaad37fe5",
+      "loop_v25/__init__.py": "50926534fcfbeb93b304afe5cde727eda05fd94c0a6194f8d2c304ace742d00d",
+      "loop_v25/backend.py": "0c93ffe93e58a648a4e936127fe2d4c23d9326ae3bb107e0c71af34b8d903b7a",
+      "loop_v25/cli.py": "4311b63c17017d9376b3ca6f7446dcf851840de6240f1fd5409fc3288d4d1550",
+      "loop_v25/common.py": "77a4c6fa77c195177ccb574db34c2623fe37081ebb9250de044a69e22a574937",
+      "loop_v25/controller.py": "913983dff445796fe138bb09431625580cd5df05e8a73ac935dacd6fa6a0ac8b",
+      "loop_v25/engine.py": "a4ec1fe95f9d842de2afa9aec05de61e80876181fcb71aaad0461bad2101d1c4",
+      "loop_v25/reporting.py": "d84cb96af8598cd7d6df9cdeaec565f4d3252e345328aa3f24d0f41b12869295"
+    },
+    "practice_use": "TREINO_PRATICADO",
+    "transfer_use": "MONITOR_TRANSFERENCIA_DESENVOLVIMENTO"
+  },
+  "created_at": "2026-11-12T14:18:03-03:00",
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "problem_unchanged": true,
+  "practice_count": 60,
+  "monitor_count": 48,
+  "intervention": "Variantes equilibradas por grupo no mesmo optimizer.step; retenção do reforço por três confirmações treinadas",
+  "authorization": "Usuário solicitou correção e treino em loop nas mesmas perguntas.",
+  "practice_use": "TREINO_PRATICADO",
+  "final_test_opened": false
+}

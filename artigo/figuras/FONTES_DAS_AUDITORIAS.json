@@ -1,0 +1,244 @@
+{
+  "date": "2026-11-12",
+  "figures": [
+    {
+      "number": 3,
+      "name": "FIGURA_3_AUDITORIA_PONTE",
+      "height_cm": 18,
+      "caption": "Auditoria de memórias de uma ponte com 20 etapas. No caso praticado ATE-A011, a V25 localizou o erro aritmético do passo 5, embora o resultado final estivesse correto por compensação. No caso de acompanhamento V24-T011, aceitou a memória incorreta e forneceu 197.75 kN, enquanto a referência é 210.9 kN. Entre os casos mudam os dados, a posição do erro e a compensação no resultado final.",
+      "source_note": "Fonte: enunciados, gabaritos e respostas brutas da V25, rodada 3; conferência externa por aritmética exata. Recortes identificados na figura; os enunciados completos constam do material suplementar.",
+      "alt_text": "Dois recortes de memórias de cálculo de uma ponte, separados por uma linha. Em ATE-A011, a etapa 5 declara 1307 kN*m, mas 825 mais 25 vezes 19 resulta em 1300. A V25 responde inconsistente, primeiro erro 5, aritmetica, valor final 197.75 kN. A conferência externa mostra que o último passo compensa o erro intermediário. Em V24-T011, a etapa 11 declara 3907 kN*m em vez de 3900. A V25 responde consistente, sem erro e valor final 197.75 kN; a referência calculada externamente é 210.9 kN. Dados, posição do erro e compensação diferem entre os casos.",
+      "case_ids": [
+        "ATE-A011",
+        "V24-T011"
+      ],
+      "selected_steps": {
+        "ATE-A011": [
+          4,
+          5,
+          19,
+          20
+        ],
+        "V24-T011": [
+          10,
+          11,
+          19,
+          20
+        ]
+      },
+      "width_cm": 16,
+      "minimum_font_pt": 11,
+      "font": "Times New Roman",
+      "raster_dpi": 300,
+      "source_catalog": {
+        "practice_questions": {
+          "workspace_path": "/workspace/scratch/5c4128c4da38/23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/treino_perguntas.jsonl",
+          "project_relative_path": "23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/treino_perguntas.jsonl",
+          "sha256": "949052db75ae1c96ec4459f54f34fb78250f6d6ef6b374d1fa42811573307c79",
+          "bytes": 188259,
+          "package_relative_path": "reprodutibilidade/fontes/dados/treino_perguntas.jsonl"
+        },
+        "practice_gold": {
+          "workspace_path": "/workspace/scratch/5c4128c4da38/23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/treino_gabaritos.jsonl",
+          "project_relative_path": "23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/treino_gabaritos.jsonl",
+          "sha256": "c975d4156e04a5b3a82d2fd0399235b905c3c90e7bbfacec60d071eb88e1f77a",
+          "bytes": 78525,
+          "package_relative_path": "reprodutibilidade/fontes/dados/treino_gabaritos.jsonl"
+        },
+        "monitor_questions": {
+          "workspace_path": "/workspace/scratch/5c4128c4da38/23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/transferencia_perguntas.jsonl",
+          "project_relative_path": "23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/transferencia_perguntas.jsonl",
+          "sha256": "0ee66a34942c625508d6b596760e4209e342215ef5768d157e21e266043224aa",
+          "bytes": 162055,
+          "package_relative_path": "reprodutibilidade/fontes/dados/transferencia_perguntas.jsonl"
+        },
+        "monitor_gold": {
+          "workspace_path": "/workspace/scratch/5c4128c4da38/23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/transferencia_gabaritos.jsonl",
+          "project_relative_path": "23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/transferencia_gabaritos.jsonl",
+          "sha256": "7fa47d724b2f28299fb5668af54c8277bb514677bf07a3bfc874e55c8f88946d",
+          "bytes": 77028,
+          "package_relative_path": "reprodutibilidade/fontes/dados/transferencia_gabaritos.jsonl"
+        },
+        "v25_practice_answers": {
+          "workspace_path": "/workspace/scratch/5c4128c4da38/review_resultado_v25/rodada_0003/PRATICADAS_RESPOSTAS_BRUTAS.jsonl",
+          "project_relative_path": "review_resultado_v25/rodada_0003/PRATICADAS_RESPOSTAS_BRUTAS.jsonl",
+          "sha256": "94df869ad04d6b07fb7f588db800b8f1202858f9655580068b623ebb075cab1f",
+          "bytes": 129816,
+          "drive_url": "https://drive.google.com/file/d/1xlKZHGdS19Yu2ydkKIWEPlFNY8RW_cUC/view",
+          "package_relative_path": "reprodutibilidade/fontes/v25/rodada_0003/PRATICADAS_RESPOSTAS_BRUTAS.jsonl"
+        },
+        "v25_monitor_answers": {
+          "workspace_path": "/workspace/scratch/5c4128c4da38/review_resultado_v25/rodada_0003/TRANSFERENCIA_RESPOSTAS_BRUTAS.jsonl",
+          "project_relative_path": "review_resultado_v25/rodada_0003/TRANSFERENCIA_RESPOSTAS_BRUTAS.jsonl",
+          "sha256": "db9ab0beedd467ad98f2ac3370c47f2d65956b79d8d6ed675590b84db42928d9",
+          "bytes": 119846,
+          "drive_url": "https://drive.google.com/file/d/19CmtoNqxjXNOyFkQRzFoZiv7qEsnGkFp/view",
+          "package_relative_path": "reprodutibilidade/fontes/v25/rodada_0003/TRANSFERENCIA_RESPOSTAS_BRUTAS.jsonl"
+        }
+      },
+      "files": {
+        "png": {
+          "path": "/workspace/scratch/5c4128c4da38/review_paper_revisao_20261112/figuras_prontas/FIGURA_3_AUDITORIA_PONTE.png",
+          "sha256": "9fdbe81b20d174834ae004fb16553af260d57990d8b89361afc30b6eb59009c0"
+        },
+        "svg": {
+          "path": "/workspace/scratch/5c4128c4da38/review_paper_revisao_20261112/figuras_prontas/FIGURA_3_AUDITORIA_PONTE.svg",
+          "sha256": "db6c3fc03af90374d75c867f37cbd2d6f6a1e9b6207be628fae110a107594991"
+        }
+      },
+      "recorded_answers": {
+        "ATE-A011": {
+          "v25": " {\"status\":\"inconsistente\",\"primeiro_passo_inconsistente\":5,\"tipo_erro\":\"aritmetica\",\"valor_corrigido\":\"197.75\",\"unidade\":\"kN\"}"
+        },
+        "V24-T011": {
+          "v25": " {\"status\":\"consistente\",\"primeiro_passo_inconsistente\":null,\"tipo_erro\":\"nenhum\",\"valor_corrigido\":\"197.75\",\"unidade\":\"kN\"}"
+        }
+      },
+      "prompt_sha256": {
+        "ATE-A011": "6581d5659875ac507da93c1f8f221179febb20dbbbc97d79214296116c2ae67e",
+        "V24-T011": "649942c3bab6ecace82eff3340c982292a439c1a3e59273c94a3386236e431b1"
+      },
+      "omitted_steps": {
+        "ATE-A011": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "V24-T011": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "name": "FIGURA_4_AUDITORIA_PASSARELA",
+      "height_cm": 16,
+      "caption": "Erro de unidade em uma memória de alongamento de passarela com 20 etapas, incluída no treinamento (ATE-A035). A V24 forneceu o valor final correto, 3.9 mm, mas declarou a memória consistente. A V25 identificou o erro de unidade no passo 15. A conferência externa distingue o alongamento acumulado de 3.23 mm nesse passo do resultado final de 3.9 mm.",
+      "source_note": "Fonte: enunciado e gabarito de ATE-A035, respostas brutas finais da V24 e da V25 (rodada 3); conferência externa por aritmética exata e análise dimensional. As etapas omitidas estão identificadas na figura.",
+      "alt_text": "Recorte das etapas 14, 15, 16 e 20 de uma barra de ligação de passarela. A etapa 15 apresenta 3.23 N, com N em destaque vermelho. Uma tabela compara as respostas reais: V24, consistente, primeiro erro null, nenhum, valor final 3.9 mm; V25, inconsistente, primeiro erro 15, unidade, valor final 3.9 mm. A conferência externa calcula um incremento de 0.125 mm, que somado a 3.105 mm resulta em 3.23 mm, e confirma que a dimensão é comprimento. O resultado final dos 20 trechos é 3.9 mm.",
+      "case_ids": [
+        "ATE-A035"
+      ],
+      "selected_steps": {
+        "ATE-A035": [
+          14,
+          15,
+          16,
+          20
+        ]
+      },
+      "width_cm": 16,
+      "minimum_font_pt": 11,
+      "font": "Times New Roman",
+      "raster_dpi": 300,
+      "source_catalog": {
+        "practice_questions": {
+          "workspace_path": "/workspace/scratch/5c4128c4da38/23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/treino_perguntas.jsonl",
+          "project_relative_path": "23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/treino_perguntas.jsonl",
+          "sha256": "949052db75ae1c96ec4459f54f34fb78250f6d6ef6b374d1fa42811573307c79",
+          "bytes": 188259,
+          "package_relative_path": "reprodutibilidade/fontes/dados/treino_perguntas.jsonl"
+        },
+        "practice_gold": {
+          "workspace_path": "/workspace/scratch/5c4128c4da38/23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/treino_gabaritos.jsonl",
+          "project_relative_path": "23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/treino_gabaritos.jsonl",
+          "sha256": "c975d4156e04a5b3a82d2fd0399235b905c3c90e7bbfacec60d071eb88e1f77a",
+          "bytes": 78525,
+          "package_relative_path": "reprodutibilidade/fontes/dados/treino_gabaritos.jsonl"
+        },
+        "v24_practice_answers": {
+          "workspace_path": "/workspace/scratch/5c4128c4da38/review_resultado_v24/PRATICADAS_RESPOSTAS_BRUTAS.jsonl",
+          "project_relative_path": "review_resultado_v24/PRATICADAS_RESPOSTAS_BRUTAS.jsonl",
+          "sha256": "c33074ee4c678e3028e56854d784122a7ee2352a546e767a5e81745ffa74dfd4",
+          "bytes": 129814,
+          "drive_url": "https://drive.google.com/file/d/1fyuqlg2cfg5ofQRmtrXP5T2xT6OVrIz-/view",
+          "package_relative_path": "reprodutibilidade/fontes/v24/PRATICADAS_RESPOSTAS_BRUTAS.jsonl"
+        },
+        "v25_practice_answers": {
+          "workspace_path": "/workspace/scratch/5c4128c4da38/review_resultado_v25/rodada_0003/PRATICADAS_RESPOSTAS_BRUTAS.jsonl",
+          "project_relative_path": "review_resultado_v25/rodada_0003/PRATICADAS_RESPOSTAS_BRUTAS.jsonl",
+          "sha256": "94df869ad04d6b07fb7f588db800b8f1202858f9655580068b623ebb075cab1f",
+          "bytes": 129816,
+          "drive_url": "https://drive.google.com/file/d/1xlKZHGdS19Yu2ydkKIWEPlFNY8RW_cUC/view",
+          "package_relative_path": "reprodutibilidade/fontes/v25/rodada_0003/PRATICADAS_RESPOSTAS_BRUTAS.jsonl"
+        }
+      },
+      "files": {
+        "png": {
+          "path": "/workspace/scratch/5c4128c4da38/review_paper_revisao_20261112/figuras_prontas/FIGURA_4_AUDITORIA_PASSARELA.png",
+          "sha256": "c59ec9942aa3e8e9d8502c57aed83b22450cd17043b7965e7d458623895ab0ea"
+        },
+        "svg": {
+          "path": "/workspace/scratch/5c4128c4da38/review_paper_revisao_20261112/figuras_prontas/FIGURA_4_AUDITORIA_PASSARELA.svg",
+          "sha256": "96c525bfc7054ae9a7b789e5907b33dbc33d2938efe983fb0d1489b2314d9f2e"
+        }
+      },
+      "recorded_answers": {
+        "ATE-A035": {
+          "v24": " {\"status\":\"consistente\",\"primeiro_passo_inconsistente\":null,\"tipo_erro\":\"nenhum\",\"valor_corrigido\":\"3.9\",\"unidade\":\"mm\"}",
+          "v25": " {\"status\":\"inconsistente\",\"primeiro_passo_inconsistente\":15,\"tipo_erro\":\"unidade\",\"valor_corrigido\":\"3.9\",\"unidade\":\"mm\"}"
+        }
+      },
+      "prompt_sha256": {
+        "ATE-A035": "c32d75d92a9099aac2233365b99ab629c5c4e9c660101d9e8ede031f5b338802"
+      },
+      "omitted_steps": {
+        "ATE-A035": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          17,
+          18,
+          19
+        ]
+      }
+    }
+  ],
+  "data_source": "paper/figuras/CASOS_ILUSTRADOS.json",
+  "data_source_sha256": "df5557c7eea8ef4a23e2332ce2c720fe35a2ef045d0696187d07ef8a3e195d87",
+  "notes": [
+    "As respostas do modelo são registros brutos convertidos em campos legíveis, com valores preservados.",
+    "As expressões das etapas exibidas são recortes literais dos enunciados; o destaque de cor é editorial.",
+    "Os cálculos na área de conferência externa não foram produzidos pelo modelo.",
+    "O campo valor_corrigido corresponde ao resultado FINAL, não ao valor do primeiro passo errado.",
+    "Não foram executados treinamento, inferência ou publicação."
+  ]
+}

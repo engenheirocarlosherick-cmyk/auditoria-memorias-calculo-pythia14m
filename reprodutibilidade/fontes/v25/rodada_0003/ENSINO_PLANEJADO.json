@@ -1,0 +1,21 @@
+{
+  "round": 3,
+  "wrong_ids_before_round": [],
+  "hard_groups_before_round": {
+    "ATE-alongamento_serie-20": {
+      "introduced_round": 0,
+      "success_streak": 2,
+      "last_error_round": 0
+    }
+  },
+  "optimizer_batches": 46,
+  "effective_batch_size": 3,
+  "variants_together_in_same_update": true,
+  "exact_target_exposures": 132,
+  "explanation_exposures": 6,
+  "total_exposures": 138,
+  "unique_practiced_questions": 60,
+  "epochs": 2,
+  "transfer_examples_in_training": 0,
+  "plan_sha256": "e5a7ce0f6fd4e05d8378676ab044a5c7c015a123919fe8a5ad271dbf6ae8b243"
+}

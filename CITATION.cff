@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Se usar este material, cite o short paper."
+title: "Auditoria de memórias de cálculo com Pythia-14M em estruturas de transporte"
+type: software
+authors:
+  - family-names: "Silva"
+    given-names: "Carlos Herick Oliveira da Costa"
+    affiliation: "Instituto Militar de Engenharia"
+date-released: 2026-11-27
+repository-code: "https://github.com/engenheirocarlosherick-cmyk/auditoria-memorias-calculo-pythia14m"
+license: MIT
+keywords:
+  - calculation auditing
+  - small language models
+  - Pythia-14M
+  - transportation structures
+  - error localization

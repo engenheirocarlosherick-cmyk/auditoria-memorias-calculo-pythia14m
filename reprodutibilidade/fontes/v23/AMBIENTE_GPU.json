@@ -1,0 +1,9 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "model_parameters": 14067712,
+  "max_context": 2048,
+  "min_prompt_tokens": 49,
+  "max_prompt_tokens": 1247
+}

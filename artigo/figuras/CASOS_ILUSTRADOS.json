@@ -1,0 +1,2257 @@
+{
+  "schema": "casos-figuras-paper-v25-1",
+  "created_date": "2026-11-12",
+  "scope": "Seleção editorial somente de registros locais já verificados. Nenhum novo treino, inferência, pergunta experimental ou publicação.",
+  "selection_rationale": "Dois casos ensinados de famílias distintas e 20 etapas: A011 aritmética com compensação; A035 unidade com melhora V24→V25. Contraponto T011 do monitor mostra limites de transferência na mesma família e extensão de A011.",
+  "selected_case_ids": [
+    "ATE-A011",
+    "ATE-A035",
+    "V24-T011"
+  ],
+  "cases": [
+    {
+      "id": "ATE-A011",
+      "title": "Erro aritmético com resultado final compensado",
+      "split": "TREINO_PRATICADO",
+      "family": "reacao_apoio",
+      "scenario": "longarina_ponte_rodoviaria",
+      "group_id": "ATE-reacao_apoio-20",
+      "complexity": {
+        "n_passos": 20,
+        "n_dados": 39,
+        "n_dados_entrada": 39,
+        "n_dados_disponiveis": 39,
+        "n_operacoes": 38
+      },
+      "full_question_prompt": "Longarina de uma ponte rodoviária, idealizada como viga horizontal com pino em A à esquerda e rolete em B à direita. Peso próprio desprezado; todas as cargas P_i são verticais para baixo, dentro do vão. a_i é a distância de P_i a A. M_i acumula os momentos dessas cargas em A; RB é a reação vertical para cima em B. O equilíbrio fornece RB*L=soma(P_i*a_i).\nDados de entrada:\nL=20 m; P1=30 kN; a1=7 m; P2=10 kN; a2=10 m; P3=15 kN; a3=13 m; P4=20 kN; a4=16 m; P5=25 kN; a5=19 m; P6=30 kN; a6=3 m; P7=10 kN; a7=6 m; P8=15 kN; a8=9 m; P9=20 kN; a9=12 m; P10=25 kN; a10=15 m; P11=30 kN; a11=18 m; P12=10 kN; a12=2 m; P13=15 kN; a13=5 m; P14=20 kN; a14=8 m; P15=25 kN; a15=11 m; P16=30 kN; a16=14 m; P17=10 kN; a17=17 m; P18=15 kN; a18=1 m; P19=20 kN; a19=4 m.\nMemória de cálculo apresentada:\n1. M1 = P1*a1 = 210 kN*m.\n2. M2 = M1+P2*a2 = 310 kN*m.\n3. M3 = M2+P3*a3 = 505 kN*m.\n4. M4 = M3+P4*a4 = 825 kN*m.\n5. M5 = M4+P5*a5 = 1307 kN*m.\n6. M6 = M5+P6*a6 = 1397 kN*m.\n7. M7 = M6+P7*a7 = 1457 kN*m.\n8. M8 = M7+P8*a8 = 1592 kN*m.\n9. M9 = M8+P9*a9 = 1832 kN*m.\n10. M10 = M9+P10*a10 = 2207 kN*m.\n11. M11 = M10+P11*a11 = 2747 kN*m.\n12. M12 = M11+P12*a12 = 2767 kN*m.\n13. M13 = M12+P13*a13 = 2842 kN*m.\n14. M14 = M13+P14*a14 = 3002 kN*m.\n15. M15 = M14+P15*a15 = 3277 kN*m.\n16. M16 = M15+P16*a16 = 3697 kN*m.\n17. M17 = M16+P17*a17 = 3867 kN*m.\n18. M18 = M17+P18*a18 = 3882 kN*m.\n19. M19 = M18+P19*a19 = 3962 kN*m.\n20. RB = M19/L = 197.75 kN.\nAudite os dados, as hipóteses e todos os passos. Consistente: todos os passos válidos. Inconsistente: há erro demonstrável. Indeterminado: falta dado necessário e não há erro demonstrável. Responda somente JSON com status, primeiro_passo_inconsistente (inteiro ou null), tipo_erro (nenhum/aritmetica/sinal/unidade/hipotese/dados_ausentes), valor_corrigido (resultado FINAL correto como string, ou null se faltam dados) e unidade. Em consistente ou indeterminado, primeiro_passo_inconsistente é null. Ponto separa decimais. Os passos são afirmações a conferir, não medições adicionais. Informe valor_corrigido na unidade final kN e use essa unidade no campo unidade.",
+      "full_runtime_prompt": "Pergunta: Longarina de uma ponte rodoviária, idealizada como viga horizontal com pino em A à esquerda e rolete em B à direita. Peso próprio desprezado; todas as cargas P_i são verticais para baixo, dentro do vão. a_i é a distância de P_i a A. M_i acumula os momentos dessas cargas em A; RB é a reação vertical para cima em B. O equilíbrio fornece RB*L=soma(P_i*a_i).\nDados de entrada:\nL=20 m; P1=30 kN; a1=7 m; P2=10 kN; a2=10 m; P3=15 kN; a3=13 m; P4=20 kN; a4=16 m; P5=25 kN; a5=19 m; P6=30 kN; a6=3 m; P7=10 kN; a7=6 m; P8=15 kN; a8=9 m; P9=20 kN; a9=12 m; P10=25 kN; a10=15 m; P11=30 kN; a11=18 m; P12=10 kN; a12=2 m; P13=15 kN; a13=5 m; P14=20 kN; a14=8 m; P15=25 kN; a15=11 m; P16=30 kN; a16=14 m; P17=10 kN; a17=17 m; P18=15 kN; a18=1 m; P19=20 kN; a19=4 m.\nMemória de cálculo apresentada:\n1. M1 = P1*a1 = 210 kN*m.\n2. M2 = M1+P2*a2 = 310 kN*m.\n3. M3 = M2+P3*a3 = 505 kN*m.\n4. M4 = M3+P4*a4 = 825 kN*m.\n5. M5 = M4+P5*a5 = 1307 kN*m.\n6. M6 = M5+P6*a6 = 1397 kN*m.\n7. M7 = M6+P7*a7 = 1457 kN*m.\n8. M8 = M7+P8*a8 = 1592 kN*m.\n9. M9 = M8+P9*a9 = 1832 kN*m.\n10. M10 = M9+P10*a10 = 2207 kN*m.\n11. M11 = M10+P11*a11 = 2747 kN*m.\n12. M12 = M11+P12*a12 = 2767 kN*m.\n13. M13 = M12+P13*a13 = 2842 kN*m.\n14. M14 = M13+P14*a14 = 3002 kN*m.\n15. M15 = M14+P15*a15 = 3277 kN*m.\n16. M16 = M15+P16*a16 = 3697 kN*m.\n17. M17 = M16+P17*a17 = 3867 kN*m.\n18. M18 = M17+P18*a18 = 3882 kN*m.\n19. M19 = M18+P19*a19 = 3962 kN*m.\n20. RB = M19/L = 197.75 kN.\nAudite os dados, as hipóteses e todos os passos. Consistente: todos os passos válidos. Inconsistente: há erro demonstrável. Indeterminado: falta dado necessário e não há erro demonstrável. Responda somente JSON com status, primeiro_passo_inconsistente (inteiro ou null), tipo_erro (nenhum/aritmetica/sinal/unidade/hipotese/dados_ausentes), valor_corrigido (resultado FINAL correto como string, ou null se faltam dados) e unidade. Em consistente ou indeterminado, primeiro_passo_inconsistente é null. Ponto separa decimais. Os passos são afirmações a conferir, não medições adicionais. Informe valor_corrigido na unidade final kN e use essa unidade no campo unidade.\nResposta:",
+      "question_prompt_utf8_sha256": "6581d5659875ac507da93c1f8f221179febb20dbbbc97d79214296116c2ae67e",
+      "question_record_sha256_canonical_json": "d0ef194cfc73243e457b42e62ba339fa4dd868f47b27d68389cb249eaaaffdc9",
+      "scenario_verbatim": "Longarina de uma ponte rodoviária, idealizada como viga horizontal com pino em A à esquerda e rolete em B à direita. Peso próprio desprezado; todas as cargas P_i são verticais para baixo, dentro do vão. a_i é a distância de P_i a A. M_i acumula os momentos dessas cargas em A; RB é a reação vertical para cima em B. O equilíbrio fornece RB*L=soma(P_i*a_i).",
+      "inputs_verbatim": "L=20 m; P1=30 kN; a1=7 m; P2=10 kN; a2=10 m; P3=15 kN; a3=13 m; P4=20 kN; a4=16 m; P5=25 kN; a5=19 m; P6=30 kN; a6=3 m; P7=10 kN; a7=6 m; P8=15 kN; a8=9 m; P9=20 kN; a9=12 m; P10=25 kN; a10=15 m; P11=30 kN; a11=18 m; P12=10 kN; a12=2 m; P13=15 kN; a13=5 m; P14=20 kN; a14=8 m; P15=25 kN; a15=11 m; P16=30 kN; a16=14 m; P17=10 kN; a17=17 m; P18=15 kN; a18=1 m; P19=20 kN; a19=4 m.",
+      "inputs_structured": {
+        "L": {
+          "value": "20",
+          "unit": "m"
+        },
+        "P1": {
+          "value": "30",
+          "unit": "kN"
+        },
+        "a1": {
+          "value": "7",
+          "unit": "m"
+        },
+        "P2": {
+          "value": "10",
+          "unit": "kN"
+        },
+        "a2": {
+          "value": "10",
+          "unit": "m"
+        },
+        "P3": {
+          "value": "15",
+          "unit": "kN"
+        },
+        "a3": {
+          "value": "13",
+          "unit": "m"
+        },
+        "P4": {
+          "value": "20",
+          "unit": "kN"
+        },
+        "a4": {
+          "value": "16",
+          "unit": "m"
+        },
+        "P5": {
+          "value": "25",
+          "unit": "kN"
+        },
+        "a5": {
+          "value": "19",
+          "unit": "m"
+        },
+        "P6": {
+          "value": "30",
+          "unit": "kN"
+        },
+        "a6": {
+          "value": "3",
+          "unit": "m"
+        },
+        "P7": {
+          "value": "10",
+          "unit": "kN"
+        },
+        "a7": {
+          "value": "6",
+          "unit": "m"
+        },
+        "P8": {
+          "value": "15",
+          "unit": "kN"
+        },
+        "a8": {
+          "value": "9",
+          "unit": "m"
+        },
+        "P9": {
+          "value": "20",
+          "unit": "kN"
+        },
+        "a9": {
+          "value": "12",
+          "unit": "m"
+        },
+        "P10": {
+          "value": "25",
+          "unit": "kN"
+        },
+        "a10": {
+          "value": "15",
+          "unit": "m"
+        },
+        "P11": {
+          "value": "30",
+          "unit": "kN"
+        },
+        "a11": {
+          "value": "18",
+          "unit": "m"
+        },
+        "P12": {
+          "value": "10",
+          "unit": "kN"
+        },
+        "a12": {
+          "value": "2",
+          "unit": "m"
+        },
+        "P13": {
+          "value": "15",
+          "unit": "kN"
+        },
+        "a13": {
+          "value": "5",
+          "unit": "m"
+        },
+        "P14": {
+          "value": "20",
+          "unit": "kN"
+        },
+        "a14": {
+          "value": "8",
+          "unit": "m"
+        },
+        "P15": {
+          "value": "25",
+          "unit": "kN"
+        },
+        "a15": {
+          "value": "11",
+          "unit": "m"
+        },
+        "P16": {
+          "value": "30",
+          "unit": "kN"
+        },
+        "a16": {
+          "value": "14",
+          "unit": "m"
+        },
+        "P17": {
+          "value": "10",
+          "unit": "kN"
+        },
+        "a17": {
+          "value": "17",
+          "unit": "m"
+        },
+        "P18": {
+          "value": "15",
+          "unit": "kN"
+        },
+        "a18": {
+          "value": "1",
+          "unit": "m"
+        },
+        "P19": {
+          "value": "20",
+          "unit": "kN"
+        },
+        "a19": {
+          "value": "4",
+          "unit": "m"
+        }
+      },
+      "calculation_steps_verbatim": [
+        "1. M1 = P1*a1 = 210 kN*m.",
+        "2. M2 = M1+P2*a2 = 310 kN*m.",
+        "3. M3 = M2+P3*a3 = 505 kN*m.",
+        "4. M4 = M3+P4*a4 = 825 kN*m.",
+        "5. M5 = M4+P5*a5 = 1307 kN*m.",
+        "6. M6 = M5+P6*a6 = 1397 kN*m.",
+        "7. M7 = M6+P7*a7 = 1457 kN*m.",
+        "8. M8 = M7+P8*a8 = 1592 kN*m.",
+        "9. M9 = M8+P9*a9 = 1832 kN*m.",
+        "10. M10 = M9+P10*a10 = 2207 kN*m.",
+        "11. M11 = M10+P11*a11 = 2747 kN*m.",
+        "12. M12 = M11+P12*a12 = 2767 kN*m.",
+        "13. M13 = M12+P13*a13 = 2842 kN*m.",
+        "14. M14 = M13+P14*a14 = 3002 kN*m.",
+        "15. M15 = M14+P15*a15 = 3277 kN*m.",
+        "16. M16 = M15+P16*a16 = 3697 kN*m.",
+        "17. M17 = M16+P17*a17 = 3867 kN*m.",
+        "18. M18 = M17+P18*a18 = 3882 kN*m.",
+        "19. M19 = M18+P19*a19 = 3962 kN*m.",
+        "20. RB = M19/L = 197.75 kN."
+      ],
+      "instruction_verbatim": "Audite os dados, as hipóteses e todos os passos. Consistente: todos os passos válidos. Inconsistente: há erro demonstrável. Indeterminado: falta dado necessário e não há erro demonstrável. Responda somente JSON com status, primeiro_passo_inconsistente (inteiro ou null), tipo_erro (nenhum/aritmetica/sinal/unidade/hipotese/dados_ausentes), valor_corrigido (resultado FINAL correto como string, ou null se faltam dados) e unidade. Em consistente ou indeterminado, primeiro_passo_inconsistente é null. Ponto separa decimais. Os passos são afirmações a conferir, não medições adicionais. Informe valor_corrigido na unidade final kN e use essa unidade no campo unidade.",
+      "gold": {
+        "status": "inconsistente",
+        "primeiro_passo_inconsistente": 5,
+        "tipo_erro": "aritmetica",
+        "valor_corrigido": "197.75",
+        "unidade": "kN"
+      },
+      "gold_justification_verbatim": "A primeira divergência está no passo 5: M5 deveria valer 1300 kN*m; foi declarado 1307 kN*m. Recalculando com os dados originais, o resultado final é 197.75 kN. O último passo compensa indevidamente a divergência; o valor final correto não torna a memória consistente.",
+      "compensatory_error": true,
+      "gold_record_sha256_canonical_json": "f8aa20360d5bf1bdede776dbf66ca5057e77f4086b14e219642d28ed61996249",
+      "sources": {
+        "question": "practice_questions",
+        "gold": "practice_gold"
+      },
+      "answers": {
+        "v23": {
+          "source_ref": "v23_practice_answers",
+          "checkpoint_sha256": "b8899ff810d985b8b22c5ed5e6d7e03000bcad49b9de7539b7879c27b7922f40",
+          "generated_raw": " nãoes",
+          "generated_json": null,
+          "generated_utf8_sha256": "47d256e16a61bda0fb0793b9ca6891bbabe03f272c400b3278f2289cd5163c60",
+          "raw_record_sha256_canonical_json": "7d85b68ba1d8ea3f609adf74147b33c30ef6e17de9cf752f3e01581e639d06fc",
+          "recorded_at": "2026-11-12T10:23:59-03:00",
+          "scoring": null
+        },
+        "v24": {
+          "source_ref": "v24_practice_answers",
+          "checkpoint_sha256": "3d1f66685a551abdbd08a2c015ac036f73c465dcdd5f1e96f1df48047950698b",
+          "generated_raw": " {\"status\":\"inconsistente\",\"primeiro_passo_inconsistente\":5,\"tipo_erro\":\"aritmetica\",\"valor_corrigido\":\"197.75\",\"unidade\":\"kN\"}",
+          "generated_json": {
+            "status": "inconsistente",
+            "primeiro_passo_inconsistente": 5,
+            "tipo_erro": "aritmetica",
+            "valor_corrigido": "197.75",
+            "unidade": "kN"
+          },
+          "generated_utf8_sha256": "de7ac3e9d8a01aa7355d2a2cd720efbf406a7be3e447f6cbeaf90c3534fefc1b",
+          "raw_record_sha256_canonical_json": "806f081cf79994f11a6698bc4b96800eefe48f0cd73c1aff6bf5724c7ebbf57f",
+          "recorded_at": "2026-11-12T12:18:30-03:00",
+          "scoring": {
+            "id": "ATE-A011",
+            "group_id": "ATE-reacao_apoio-20",
+            "bloco": "auditoria",
+            "familia": "reacao_apoio",
+            "n_passos": 20,
+            "n_dados": 39,
+            "n_operacoes": 38,
+            "complete": true,
+            "content_complete": true,
+            "format_valid": true,
+            "parse_method": "json_exato",
+            "parsed": {
+              "status": "inconsistente",
+              "primeiro_passo_inconsistente": 5,
+              "tipo_erro": "aritmetica",
+              "valor_corrigido": "197.75",
+              "unidade": "kN"
+            },
+            "generated_status": "inconsistente",
+            "expected_status": "inconsistente",
+            "facets": {
+              "status": true,
+              "primeiro_passo": true,
+              "tipo_erro": true,
+              "valor_corrigido": true,
+              "unidade": true
+            }
+          }
+        },
+        "v25": {
+          "source_ref": "v25_practice_answers",
+          "checkpoint_sha256": "e0e2dcb72d778c44cecdd5bb440b3b67865195c86a4e276a374530a1743c2623",
+          "generated_raw": " {\"status\":\"inconsistente\",\"primeiro_passo_inconsistente\":5,\"tipo_erro\":\"aritmetica\",\"valor_corrigido\":\"197.75\",\"unidade\":\"kN\"}",
+          "generated_json": {
+            "status": "inconsistente",
+            "primeiro_passo_inconsistente": 5,
+            "tipo_erro": "aritmetica",
+            "valor_corrigido": "197.75",
+            "unidade": "kN"
+          },
+          "generated_utf8_sha256": "de7ac3e9d8a01aa7355d2a2cd720efbf406a7be3e447f6cbeaf90c3534fefc1b",
+          "raw_record_sha256_canonical_json": "77b56ce94185bb4060a8f8624ab265e6af3b662c30c92cd05c3629b92707b8c3",
+          "recorded_at": "2026-11-12T14:21:35-03:00",
+          "scoring": {
+            "id": "ATE-A011",
+            "group_id": "ATE-reacao_apoio-20",
+            "bloco": "auditoria",
+            "familia": "reacao_apoio",
+            "n_passos": 20,
+            "n_dados": 39,
+            "n_operacoes": 38,
+            "complete": true,
+            "content_complete": true,
+            "format_valid": true,
+            "parse_method": "json_exato",
+            "parsed": {
+              "status": "inconsistente",
+              "primeiro_passo_inconsistente": 5,
+              "tipo_erro": "aritmetica",
+              "valor_corrigido": "197.75",
+              "unidade": "kN"
+            },
+            "generated_status": "inconsistente",
+            "expected_status": "inconsistente",
+            "facets": {
+              "status": true,
+              "primeiro_passo": true,
+              "tipo_erro": true,
+              "valor_corrigido": true,
+              "unidade": true
+            }
+          }
+        }
+      },
+      "figure_excerpt": {
+        "label": "Recorte da memória original de 20 etapas; numeração e texto preservados.",
+        "input_parts_verbatim": [
+          "L=20 m",
+          "P5=25 kN",
+          "a5=19 m"
+        ],
+        "selected_step_numbers": [
+          4,
+          5,
+          6,
+          19,
+          20
+        ],
+        "selected_steps_verbatim": [
+          "4. M4 = M3+P4*a4 = 825 kN*m.",
+          "5. M5 = M4+P5*a5 = 1307 kN*m.",
+          "6. M6 = M5+P6*a6 = 1397 kN*m.",
+          "19. M19 = M18+P19*a19 = 3962 kN*m.",
+          "20. RB = M19/L = 197.75 kN."
+        ],
+        "omitted_step_numbers": [
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "question_excerpt_verbatim": "Audite os dados, as hipóteses e todos os passos.",
+        "response_display_label": "Resposta real registrada; JSON pode ser formatado em linhas para leitura, preservando campos e valores.",
+        "complete_prompt_location": "full_question_prompt neste JSON e arquivo original referenciado."
+      },
+      "verification_exact": {
+        "method": "Soma racional exata dos 19 produtos P_i*a_i e divisão por L, sobre os dados do banco.",
+        "sum_moments_fraction": "3955",
+        "correct_final_fraction": "791/4",
+        "correct_final_gold_string": "197.75",
+        "unit": "kN",
+        "display_equations": [
+          "Passo 5: 825 + 25*19 = 1300 kN*m; a memória declara 1307 kN*m.",
+          "Soma correta dos 19 momentos: 3955 kN*m.",
+          "Reação correta: 3955/20 = 197.75 kN.",
+          "No passo 20 apresentado: 3962/20 = 198.1 kN, diferente dos 197.75 kN declarados."
+        ]
+      },
+      "figure_message": "O resultado final declarado coincide com o correto, mas há primeiro erro no passo 5 e compensação indevida no passo final. V24 e V25 auditam corretamente este caso ensinado.",
+      "editorial_cautions": [
+        "V24 já acertava este caso; não apresentar como ganho exclusivo produzido pela V25.",
+        "A memória tem 20 etapas; os recortes não são um novo enunciado de cinco etapas.",
+        "A verificação editorial é cálculo racional sobre os dados originais; não foi produzida pelo modelo."
+      ],
+      "counterpart_monitor_id": "V24-T011"
+    },
+    {
+      "id": "ATE-A035",
+      "title": "Erro de unidade corrigido pelo refino",
+      "split": "TREINO_PRATICADO",
+      "family": "alongamento_serie",
+      "scenario": "barra_ligacao_passarela",
+      "group_id": "ATE-alongamento_serie-20",
+      "complexity": {
+        "n_passos": 20,
+        "n_dados": 42,
+        "n_dados_entrada": 42,
+        "n_dados_disponiveis": 42,
+        "n_operacoes": 79
+      },
+      "full_question_prompt": "Barra de ligação de uma estrutura de passarela, idealizada por trechos axiais em série. Sem cargas axiais intermediárias: N é a mesma tração em todos os trechos. Material linear elástico, pequenas deformações; E é comum, e cada L_i e A_i é constante no respectivo trecho. D_i acumula o alongamento desde o primeiro trecho. A relação é D_i=soma(N*L_j/(E*A_j)), com E em MPa=N/mm^2.\nDados de entrada:\nN=10000 N; E=200000 MPa; L1=1200 mm; A1=100 mm^2; L2=400 mm; A2=200 mm^2; L3=600 mm; A3=400 mm^2; L4=800 mm; A4=500 mm^2; L5=1000 mm; A5=100 mm^2; L6=1200 mm; A6=200 mm^2; L7=400 mm; A7=400 mm^2; L8=600 mm; A8=500 mm^2; L9=800 mm; A9=100 mm^2; L10=1000 mm; A10=200 mm^2; L11=1200 mm; A11=400 mm^2; L12=400 mm; A12=500 mm^2; L13=600 mm; A13=100 mm^2; L14=800 mm; A14=200 mm^2; L15=1000 mm; A15=400 mm^2; L16=1200 mm; A16=500 mm^2; L17=400 mm; A17=100 mm^2; L18=600 mm; A18=200 mm^2; L19=800 mm; A19=400 mm^2; L20=1000 mm; A20=500 mm^2.\nMemória de cálculo apresentada:\n1. D1 = N*L1/(E*A1) = 0.6 mm.\n2. D2 = D1+N*L2/(E*A2) = 0.7 mm.\n3. D3 = D2+N*L3/(E*A3) = 0.775 mm.\n4. D4 = D3+N*L4/(E*A4) = 0.855 mm.\n5. D5 = D4+N*L5/(E*A5) = 1.355 mm.\n6. D6 = D5+N*L6/(E*A6) = 1.655 mm.\n7. D7 = D6+N*L7/(E*A7) = 1.705 mm.\n8. D8 = D7+N*L8/(E*A8) = 1.765 mm.\n9. D9 = D8+N*L9/(E*A9) = 2.165 mm.\n10. D10 = D9+N*L10/(E*A10) = 2.415 mm.\n11. D11 = D10+N*L11/(E*A11) = 2.565 mm.\n12. D12 = D11+N*L12/(E*A12) = 2.605 mm.\n13. D13 = D12+N*L13/(E*A13) = 2.905 mm.\n14. D14 = D13+N*L14/(E*A14) = 3.105 mm.\n15. D15 = D14+N*L15/(E*A15) = 3.23 N.\n16. D16 = D15+N*L16/(E*A16) = 3.35 mm.\n17. D17 = D16+N*L17/(E*A17) = 3.55 mm.\n18. D18 = D17+N*L18/(E*A18) = 3.7 mm.\n19. D19 = D18+N*L19/(E*A19) = 3.8 mm.\n20. D20 = D19+N*L20/(E*A20) = 3.9 mm.\nAudite os dados, as hipóteses e todos os passos. Consistente: todos os passos válidos. Inconsistente: há erro demonstrável. Indeterminado: falta dado necessário e não há erro demonstrável. Responda somente JSON com status, primeiro_passo_inconsistente (inteiro ou null), tipo_erro (nenhum/aritmetica/sinal/unidade/hipotese/dados_ausentes), valor_corrigido (resultado FINAL correto como string, ou null se faltam dados) e unidade. Em consistente ou indeterminado, primeiro_passo_inconsistente é null. Ponto separa decimais. Os passos são afirmações a conferir, não medições adicionais. Informe valor_corrigido na unidade final mm e use essa unidade no campo unidade.",
+      "full_runtime_prompt": "Pergunta: Barra de ligação de uma estrutura de passarela, idealizada por trechos axiais em série. Sem cargas axiais intermediárias: N é a mesma tração em todos os trechos. Material linear elástico, pequenas deformações; E é comum, e cada L_i e A_i é constante no respectivo trecho. D_i acumula o alongamento desde o primeiro trecho. A relação é D_i=soma(N*L_j/(E*A_j)), com E em MPa=N/mm^2.\nDados de entrada:\nN=10000 N; E=200000 MPa; L1=1200 mm; A1=100 mm^2; L2=400 mm; A2=200 mm^2; L3=600 mm; A3=400 mm^2; L4=800 mm; A4=500 mm^2; L5=1000 mm; A5=100 mm^2; L6=1200 mm; A6=200 mm^2; L7=400 mm; A7=400 mm^2; L8=600 mm; A8=500 mm^2; L9=800 mm; A9=100 mm^2; L10=1000 mm; A10=200 mm^2; L11=1200 mm; A11=400 mm^2; L12=400 mm; A12=500 mm^2; L13=600 mm; A13=100 mm^2; L14=800 mm; A14=200 mm^2; L15=1000 mm; A15=400 mm^2; L16=1200 mm; A16=500 mm^2; L17=400 mm; A17=100 mm^2; L18=600 mm; A18=200 mm^2; L19=800 mm; A19=400 mm^2; L20=1000 mm; A20=500 mm^2.\nMemória de cálculo apresentada:\n1. D1 = N*L1/(E*A1) = 0.6 mm.\n2. D2 = D1+N*L2/(E*A2) = 0.7 mm.\n3. D3 = D2+N*L3/(E*A3) = 0.775 mm.\n4. D4 = D3+N*L4/(E*A4) = 0.855 mm.\n5. D5 = D4+N*L5/(E*A5) = 1.355 mm.\n6. D6 = D5+N*L6/(E*A6) = 1.655 mm.\n7. D7 = D6+N*L7/(E*A7) = 1.705 mm.\n8. D8 = D7+N*L8/(E*A8) = 1.765 mm.\n9. D9 = D8+N*L9/(E*A9) = 2.165 mm.\n10. D10 = D9+N*L10/(E*A10) = 2.415 mm.\n11. D11 = D10+N*L11/(E*A11) = 2.565 mm.\n12. D12 = D11+N*L12/(E*A12) = 2.605 mm.\n13. D13 = D12+N*L13/(E*A13) = 2.905 mm.\n14. D14 = D13+N*L14/(E*A14) = 3.105 mm.\n15. D15 = D14+N*L15/(E*A15) = 3.23 N.\n16. D16 = D15+N*L16/(E*A16) = 3.35 mm.\n17. D17 = D16+N*L17/(E*A17) = 3.55 mm.\n18. D18 = D17+N*L18/(E*A18) = 3.7 mm.\n19. D19 = D18+N*L19/(E*A19) = 3.8 mm.\n20. D20 = D19+N*L20/(E*A20) = 3.9 mm.\nAudite os dados, as hipóteses e todos os passos. Consistente: todos os passos válidos. Inconsistente: há erro demonstrável. Indeterminado: falta dado necessário e não há erro demonstrável. Responda somente JSON com status, primeiro_passo_inconsistente (inteiro ou null), tipo_erro (nenhum/aritmetica/sinal/unidade/hipotese/dados_ausentes), valor_corrigido (resultado FINAL correto como string, ou null se faltam dados) e unidade. Em consistente ou indeterminado, primeiro_passo_inconsistente é null. Ponto separa decimais. Os passos são afirmações a conferir, não medições adicionais. Informe valor_corrigido na unidade final mm e use essa unidade no campo unidade.\nResposta:",
+      "question_prompt_utf8_sha256": "c32d75d92a9099aac2233365b99ab629c5c4e9c660101d9e8ede031f5b338802",
+      "question_record_sha256_canonical_json": "552fa79635f30f33433f9c5c008e19899dca46a21b2a4bd0cd7448b7ca43ccc3",
+      "scenario_verbatim": "Barra de ligação de uma estrutura de passarela, idealizada por trechos axiais em série. Sem cargas axiais intermediárias: N é a mesma tração em todos os trechos. Material linear elástico, pequenas deformações; E é comum, e cada L_i e A_i é constante no respectivo trecho. D_i acumula o alongamento desde o primeiro trecho. A relação é D_i=soma(N*L_j/(E*A_j)), com E em MPa=N/mm^2.",
+      "inputs_verbatim": "N=10000 N; E=200000 MPa; L1=1200 mm; A1=100 mm^2; L2=400 mm; A2=200 mm^2; L3=600 mm; A3=400 mm^2; L4=800 mm; A4=500 mm^2; L5=1000 mm; A5=100 mm^2; L6=1200 mm; A6=200 mm^2; L7=400 mm; A7=400 mm^2; L8=600 mm; A8=500 mm^2; L9=800 mm; A9=100 mm^2; L10=1000 mm; A10=200 mm^2; L11=1200 mm; A11=400 mm^2; L12=400 mm; A12=500 mm^2; L13=600 mm; A13=100 mm^2; L14=800 mm; A14=200 mm^2; L15=1000 mm; A15=400 mm^2; L16=1200 mm; A16=500 mm^2; L17=400 mm; A17=100 mm^2; L18=600 mm; A18=200 mm^2; L19=800 mm; A19=400 mm^2; L20=1000 mm; A20=500 mm^2.",
+      "inputs_structured": {
+        "N": {
+          "value": "10000",
+          "unit": "N"
+        },
+        "E": {
+          "value": "200000",
+          "unit": "MPa"
+        },
+        "L1": {
+          "value": "1200",
+          "unit": "mm"
+        },
+        "A1": {
+          "value": "100",
+          "unit": "mm^2"
+        },
+        "L2": {
+          "value": "400",
+          "unit": "mm"
+        },
+        "A2": {
+          "value": "200",
+          "unit": "mm^2"
+        },
+        "L3": {
+          "value": "600",
+          "unit": "mm"
+        },
+        "A3": {
+          "value": "400",
+          "unit": "mm^2"
+        },
+        "L4": {
+          "value": "800",
+          "unit": "mm"
+        },
+        "A4": {
+          "value": "500",
+          "unit": "mm^2"
+        },
+        "L5": {
+          "value": "1000",
+          "unit": "mm"
+        },
+        "A5": {
+          "value": "100",
+          "unit": "mm^2"
+        },
+        "L6": {
+          "value": "1200",
+          "unit": "mm"
+        },
+        "A6": {
+          "value": "200",
+          "unit": "mm^2"
+        },
+        "L7": {
+          "value": "400",
+          "unit": "mm"
+        },
+        "A7": {
+          "value": "400",
+          "unit": "mm^2"
+        },
+        "L8": {
+          "value": "600",
+          "unit": "mm"
+        },
+        "A8": {
+          "value": "500",
+          "unit": "mm^2"
+        },
+        "L9": {
+          "value": "800",
+          "unit": "mm"
+        },
+        "A9": {
+          "value": "100",
+          "unit": "mm^2"
+        },
+        "L10": {
+          "value": "1000",
+          "unit": "mm"
+        },
+        "A10": {
+          "value": "200",
+          "unit": "mm^2"
+        },
+        "L11": {
+          "value": "1200",
+          "unit": "mm"
+        },
+        "A11": {
+          "value": "400",
+          "unit": "mm^2"
+        },
+        "L12": {
+          "value": "400",
+          "unit": "mm"
+        },
+        "A12": {
+          "value": "500",
+          "unit": "mm^2"
+        },
+        "L13": {
+          "value": "600",
+          "unit": "mm"
+        },
+        "A13": {
+          "value": "100",
+          "unit": "mm^2"
+        },
+        "L14": {
+          "value": "800",
+          "unit": "mm"
+        },
+        "A14": {
+          "value": "200",
+          "unit": "mm^2"
+        },
+        "L15": {
+          "value": "1000",
+          "unit": "mm"
+        },
+        "A15": {
+          "value": "400",
+          "unit": "mm^2"
+        },
+        "L16": {
+          "value": "1200",
+          "unit": "mm"
+        },
+        "A16": {
+          "value": "500",
+          "unit": "mm^2"
+        },
+        "L17": {
+          "value": "400",
+          "unit": "mm"
+        },
+        "A17": {
+          "value": "100",
+          "unit": "mm^2"
+        },
+        "L18": {
+          "value": "600",
+          "unit": "mm"
+        },
+        "A18": {
+          "value": "200",
+          "unit": "mm^2"
+        },
+        "L19": {
+          "value": "800",
+          "unit": "mm"
+        },
+        "A19": {
+          "value": "400",
+          "unit": "mm^2"
+        },
+        "L20": {
+          "value": "1000",
+          "unit": "mm"
+        },
+        "A20": {
+          "value": "500",
+          "unit": "mm^2"
+        }
+      },
+      "calculation_steps_verbatim": [
+        "1. D1 = N*L1/(E*A1) = 0.6 mm.",
+        "2. D2 = D1+N*L2/(E*A2) = 0.7 mm.",
+        "3. D3 = D2+N*L3/(E*A3) = 0.775 mm.",
+        "4. D4 = D3+N*L4/(E*A4) = 0.855 mm.",
+        "5. D5 = D4+N*L5/(E*A5) = 1.355 mm.",
+        "6. D6 = D5+N*L6/(E*A6) = 1.655 mm.",
+        "7. D7 = D6+N*L7/(E*A7) = 1.705 mm.",
+        "8. D8 = D7+N*L8/(E*A8) = 1.765 mm.",
+        "9. D9 = D8+N*L9/(E*A9) = 2.165 mm.",
+        "10. D10 = D9+N*L10/(E*A10) = 2.415 mm.",
+        "11. D11 = D10+N*L11/(E*A11) = 2.565 mm.",
+        "12. D12 = D11+N*L12/(E*A12) = 2.605 mm.",
+        "13. D13 = D12+N*L13/(E*A13) = 2.905 mm.",
+        "14. D14 = D13+N*L14/(E*A14) = 3.105 mm.",
+        "15. D15 = D14+N*L15/(E*A15) = 3.23 N.",
+        "16. D16 = D15+N*L16/(E*A16) = 3.35 mm.",
+        "17. D17 = D16+N*L17/(E*A17) = 3.55 mm.",
+        "18. D18 = D17+N*L18/(E*A18) = 3.7 mm.",
+        "19. D19 = D18+N*L19/(E*A19) = 3.8 mm.",
+        "20. D20 = D19+N*L20/(E*A20) = 3.9 mm."
+      ],
+      "instruction_verbatim": "Audite os dados, as hipóteses e todos os passos. Consistente: todos os passos válidos. Inconsistente: há erro demonstrável. Indeterminado: falta dado necessário e não há erro demonstrável. Responda somente JSON com status, primeiro_passo_inconsistente (inteiro ou null), tipo_erro (nenhum/aritmetica/sinal/unidade/hipotese/dados_ausentes), valor_corrigido (resultado FINAL correto como string, ou null se faltam dados) e unidade. Em consistente ou indeterminado, primeiro_passo_inconsistente é null. Ponto separa decimais. Os passos são afirmações a conferir, não medições adicionais. Informe valor_corrigido na unidade final mm e use essa unidade no campo unidade.",
+      "gold": {
+        "status": "inconsistente",
+        "primeiro_passo_inconsistente": 15,
+        "tipo_erro": "unidade",
+        "valor_corrigido": "3.9",
+        "unidade": "mm"
+      },
+      "gold_justification_verbatim": "A primeira divergência está no passo 15: D15 deveria valer 3.23 mm; foi declarado 3.23 N. Recalculando com os dados originais, o resultado final é 3.9 mm.",
+      "compensatory_error": false,
+      "gold_record_sha256_canonical_json": "aa3c7a98a47b08ff8c8e7da26afefdd9db9455af0cad9eed6d5a2b2b2fb23b38",
+      "sources": {
+        "question": "practice_questions",
+        "gold": "practice_gold"
+      },
+      "answers": {
+        "v23": {
+          "source_ref": "v23_practice_answers",
+          "checkpoint_sha256": "b8899ff810d985b8b22c5ed5e6d7e03000bcad49b9de7539b7879c27b7922f40",
+          "generated_raw": "=istro",
+          "generated_json": null,
+          "generated_utf8_sha256": "d053f7dd22aa70cb36162074dd1c2dede6c910f750f92e4622e09b40d5025344",
+          "raw_record_sha256_canonical_json": "ce8e137932b6ff21ee0d2afe9664f3d090723a59d9f3aa424b8ab916c6ce79bb",
+          "recorded_at": "2026-11-12T10:23:59-03:00",
+          "scoring": null
+        },
+        "v24": {
+          "source_ref": "v24_practice_answers",
+          "checkpoint_sha256": "3d1f66685a551abdbd08a2c015ac036f73c465dcdd5f1e96f1df48047950698b",
+          "generated_raw": " {\"status\":\"consistente\",\"primeiro_passo_inconsistente\":null,\"tipo_erro\":\"nenhum\",\"valor_corrigido\":\"3.9\",\"unidade\":\"mm\"}",
+          "generated_json": {
+            "status": "consistente",
+            "primeiro_passo_inconsistente": null,
+            "tipo_erro": "nenhum",
+            "valor_corrigido": "3.9",
+            "unidade": "mm"
+          },
+          "generated_utf8_sha256": "a3ac4a3622e525b15c167d0ec79bc3de6fa02db840c25d73cf6bc7915b75bb10",
+          "raw_record_sha256_canonical_json": "896d8827a0b94c4f3de184288eed020acf7f4b96e80db092dd4b939b6872cd79",
+          "recorded_at": "2026-11-12T12:18:30-03:00",
+          "scoring": {
+            "id": "ATE-A035",
+            "group_id": "ATE-alongamento_serie-20",
+            "bloco": "auditoria",
+            "familia": "alongamento_serie",
+            "n_passos": 20,
+            "n_dados": 42,
+            "n_operacoes": 79,
+            "complete": false,
+            "content_complete": false,
+            "format_valid": true,
+            "parse_method": "json_exato",
+            "parsed": {
+              "status": "consistente",
+              "primeiro_passo_inconsistente": null,
+              "tipo_erro": "nenhum",
+              "valor_corrigido": "3.9",
+              "unidade": "mm"
+            },
+            "generated_status": "consistente",
+            "expected_status": "inconsistente",
+            "facets": {
+              "status": false,
+              "primeiro_passo": false,
+              "tipo_erro": false,
+              "valor_corrigido": true,
+              "unidade": true
+            }
+          }
+        },
+        "v25": {
+          "source_ref": "v25_practice_answers",
+          "checkpoint_sha256": "e0e2dcb72d778c44cecdd5bb440b3b67865195c86a4e276a374530a1743c2623",
+          "generated_raw": " {\"status\":\"inconsistente\",\"primeiro_passo_inconsistente\":15,\"tipo_erro\":\"unidade\",\"valor_corrigido\":\"3.9\",\"unidade\":\"mm\"}",
+          "generated_json": {
+            "status": "inconsistente",
+            "primeiro_passo_inconsistente": 15,
+            "tipo_erro": "unidade",
+            "valor_corrigido": "3.9",
+            "unidade": "mm"
+          },
+          "generated_utf8_sha256": "67c4790bb1dce788073e39fe20d89af4a032215d07d858c20bbcfceeef85f717",
+          "raw_record_sha256_canonical_json": "5774e01d21a4e7ba6e07594e95dc14eea38b987397d97456b61d166107bffe23",
+          "recorded_at": "2026-11-12T14:21:35-03:00",
+          "scoring": {
+            "id": "ATE-A035",
+            "group_id": "ATE-alongamento_serie-20",
+            "bloco": "auditoria",
+            "familia": "alongamento_serie",
+            "n_passos": 20,
+            "n_dados": 42,
+            "n_operacoes": 79,
+            "complete": true,
+            "content_complete": true,
+            "format_valid": true,
+            "parse_method": "json_exato",
+            "parsed": {
+              "status": "inconsistente",
+              "primeiro_passo_inconsistente": 15,
+              "tipo_erro": "unidade",
+              "valor_corrigido": "3.9",
+              "unidade": "mm"
+            },
+            "generated_status": "inconsistente",
+            "expected_status": "inconsistente",
+            "facets": {
+              "status": true,
+              "primeiro_passo": true,
+              "tipo_erro": true,
+              "valor_corrigido": true,
+              "unidade": true
+            }
+          }
+        }
+      },
+      "figure_excerpt": {
+        "label": "Recorte da memória original de 20 etapas; numeração e texto preservados.",
+        "input_parts_verbatim": [
+          "N=10000 N",
+          "E=200000 MPa",
+          "L15=1000 mm",
+          "A15=400 mm^2"
+        ],
+        "selected_step_numbers": [
+          14,
+          15,
+          16,
+          20
+        ],
+        "selected_steps_verbatim": [
+          "14. D14 = D13+N*L14/(E*A14) = 3.105 mm.",
+          "15. D15 = D14+N*L15/(E*A15) = 3.23 N.",
+          "16. D16 = D15+N*L16/(E*A16) = 3.35 mm.",
+          "20. D20 = D19+N*L20/(E*A20) = 3.9 mm."
+        ],
+        "omitted_step_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          17,
+          18,
+          19
+        ],
+        "question_excerpt_verbatim": "Audite os dados, as hipóteses e todos os passos.",
+        "response_display_label": "Resposta real registrada; JSON pode ser formatado em linhas para leitura, preservando campos e valores.",
+        "complete_prompt_location": "full_question_prompt neste JSON e arquivo original referenciado."
+      },
+      "verification_exact": {
+        "method": "Soma racional dos alongamentos N*L_i/(E*A_i) dos 20 trechos.",
+        "prefix_D14_fraction": "621/200",
+        "increment_D15_fraction": "1/8",
+        "correct_D15_fraction": "323/100",
+        "correct_D20_fraction": "39/10",
+        "display_equations": [
+          "Incremento no trecho 15: 10000*1000/(200000*400) = 0.125 mm.",
+          "D15 correto: 3.105 + 0.125 = 3.23 mm, e não 3.23 N.",
+          "Dimensões: N*mm/((N/mm^2)*mm^2) = mm.",
+          "Soma correta dos 20 alongamentos: 3.9 mm."
+        ]
+      },
+      "figure_message": "O refinamento modifica status, localização e tipo de erro, mantendo o valor final de 3.9 mm que já era respondido na V24.",
+      "editorial_cautions": [
+        "O caso foi treinado explicitamente; a figura ilustra correção no conjunto praticado.",
+        "Use as respostas brutas finais V24 e V25 lado a lado ou em painéis verticais; não sintetize uma explicação como se ela fosse gerada pelo modelo."
+      ],
+      "related_consistent_training_variant": {
+        "id": "ATE-A034",
+        "step_15_verbatim": "15. D15 = D14+N*L15/(E*A15) = 3.23 mm.",
+        "gold": {
+          "status": "consistente",
+          "primeiro_passo_inconsistente": null,
+          "tipo_erro": "nenhum",
+          "valor_corrigido": "3.9",
+          "unidade": "mm"
+        }
+      }
+    },
+    {
+      "id": "V24-T011",
+      "title": "Contraponto do monitor: falsa aceitação com novos dados",
+      "split": "MONITOR_TRANSFERENCIA_DESENVOLVIMENTO",
+      "family": "reacao_apoio",
+      "scenario": "longarina_ponte_rodoviaria",
+      "group_id": "V24-TRANSFER-reacao_apoio-20",
+      "complexity": {
+        "n_passos": 20,
+        "n_dados": 39,
+        "n_dados_entrada": 39,
+        "n_dados_disponiveis": 39,
+        "n_operacoes": 38
+      },
+      "full_question_prompt": "Longarina de uma ponte rodoviária, idealizada como viga horizontal com pino em A à esquerda e rolete em B à direita. Peso próprio desprezado; todas as cargas P_i são verticais para baixo, dentro do vão. a_i é a distância de P_i a A. M_i acumula os momentos dessas cargas em A; RB é a reação vertical para cima em B. O equilíbrio fornece RB*L=soma(P_i*a_i).\nDados de entrada:\nL=30 m; P1=24 kN; a1=13 m; P2=30 kN; a2=18 m; P3=15 kN; a3=23 m; P4=21 kN; a4=28 m; P5=27 kN; a5=6 m; P6=12 kN; a6=11 m; P7=18 kN; a7=16 m; P8=24 kN; a8=21 m; P9=30 kN; a9=26 m; P10=15 kN; a10=4 m; P11=21 kN; a11=9 m; P12=27 kN; a12=14 m; P13=12 kN; a13=19 m; P14=18 kN; a14=24 m; P15=24 kN; a15=2 m; P16=30 kN; a16=7 m; P17=15 kN; a17=12 m; P18=21 kN; a18=17 m; P19=27 kN; a19=22 m.\nMemória de cálculo apresentada:\n1. M1 = P1*a1 = 312 kN*m.\n2. M2 = M1+P2*a2 = 852 kN*m.\n3. M3 = M2+P3*a3 = 1197 kN*m.\n4. M4 = M3+P4*a4 = 1785 kN*m.\n5. M5 = M4+P5*a5 = 1947 kN*m.\n6. M6 = M5+P6*a6 = 2079 kN*m.\n7. M7 = M6+P7*a7 = 2367 kN*m.\n8. M8 = M7+P8*a8 = 2871 kN*m.\n9. M9 = M8+P9*a9 = 3651 kN*m.\n10. M10 = M9+P10*a10 = 3711 kN*m.\n11. M11 = M10+P11*a11 = 3907 kN*m.\n12. M12 = M11+P12*a12 = 4285 kN*m.\n13. M13 = M12+P13*a13 = 4513 kN*m.\n14. M14 = M13+P14*a14 = 4945 kN*m.\n15. M15 = M14+P15*a15 = 4993 kN*m.\n16. M16 = M15+P16*a16 = 5203 kN*m.\n17. M17 = M16+P17*a17 = 5383 kN*m.\n18. M18 = M17+P18*a18 = 5740 kN*m.\n19. M19 = M18+P19*a19 = 6334 kN*m.\n20. RB = M19/L = 3167/15 kN.\nAudite os dados, as hipóteses e todos os passos. Consistente: todos os passos válidos. Inconsistente: há erro demonstrável. Indeterminado: falta dado necessário e não há erro demonstrável. Responda somente JSON com status, primeiro_passo_inconsistente (inteiro ou null), tipo_erro (nenhum/aritmetica/sinal/unidade/hipotese/dados_ausentes), valor_corrigido (resultado FINAL correto como string, ou null se faltam dados) e unidade. Em consistente ou indeterminado, primeiro_passo_inconsistente é null. Ponto separa decimais. Os passos são afirmações a conferir, não medições adicionais. Informe valor_corrigido na unidade final kN e use essa unidade no campo unidade.",
+      "full_runtime_prompt": "Pergunta: Longarina de uma ponte rodoviária, idealizada como viga horizontal com pino em A à esquerda e rolete em B à direita. Peso próprio desprezado; todas as cargas P_i são verticais para baixo, dentro do vão. a_i é a distância de P_i a A. M_i acumula os momentos dessas cargas em A; RB é a reação vertical para cima em B. O equilíbrio fornece RB*L=soma(P_i*a_i).\nDados de entrada:\nL=30 m; P1=24 kN; a1=13 m; P2=30 kN; a2=18 m; P3=15 kN; a3=23 m; P4=21 kN; a4=28 m; P5=27 kN; a5=6 m; P6=12 kN; a6=11 m; P7=18 kN; a7=16 m; P8=24 kN; a8=21 m; P9=30 kN; a9=26 m; P10=15 kN; a10=4 m; P11=21 kN; a11=9 m; P12=27 kN; a12=14 m; P13=12 kN; a13=19 m; P14=18 kN; a14=24 m; P15=24 kN; a15=2 m; P16=30 kN; a16=7 m; P17=15 kN; a17=12 m; P18=21 kN; a18=17 m; P19=27 kN; a19=22 m.\nMemória de cálculo apresentada:\n1. M1 = P1*a1 = 312 kN*m.\n2. M2 = M1+P2*a2 = 852 kN*m.\n3. M3 = M2+P3*a3 = 1197 kN*m.\n4. M4 = M3+P4*a4 = 1785 kN*m.\n5. M5 = M4+P5*a5 = 1947 kN*m.\n6. M6 = M5+P6*a6 = 2079 kN*m.\n7. M7 = M6+P7*a7 = 2367 kN*m.\n8. M8 = M7+P8*a8 = 2871 kN*m.\n9. M9 = M8+P9*a9 = 3651 kN*m.\n10. M10 = M9+P10*a10 = 3711 kN*m.\n11. M11 = M10+P11*a11 = 3907 kN*m.\n12. M12 = M11+P12*a12 = 4285 kN*m.\n13. M13 = M12+P13*a13 = 4513 kN*m.\n14. M14 = M13+P14*a14 = 4945 kN*m.\n15. M15 = M14+P15*a15 = 4993 kN*m.\n16. M16 = M15+P16*a16 = 5203 kN*m.\n17. M17 = M16+P17*a17 = 5383 kN*m.\n18. M18 = M17+P18*a18 = 5740 kN*m.\n19. M19 = M18+P19*a19 = 6334 kN*m.\n20. RB = M19/L = 3167/15 kN.\nAudite os dados, as hipóteses e todos os passos. Consistente: todos os passos válidos. Inconsistente: há erro demonstrável. Indeterminado: falta dado necessário e não há erro demonstrável. Responda somente JSON com status, primeiro_passo_inconsistente (inteiro ou null), tipo_erro (nenhum/aritmetica/sinal/unidade/hipotese/dados_ausentes), valor_corrigido (resultado FINAL correto como string, ou null se faltam dados) e unidade. Em consistente ou indeterminado, primeiro_passo_inconsistente é null. Ponto separa decimais. Os passos são afirmações a conferir, não medições adicionais. Informe valor_corrigido na unidade final kN e use essa unidade no campo unidade.\nResposta:",
+      "question_prompt_utf8_sha256": "649942c3bab6ecace82eff3340c982292a439c1a3e59273c94a3386236e431b1",
+      "question_record_sha256_canonical_json": "7ed1856a696bb60763f61a727227b8b9d094634c79bb2d62e5abe182d0c8246e",
+      "scenario_verbatim": "Longarina de uma ponte rodoviária, idealizada como viga horizontal com pino em A à esquerda e rolete em B à direita. Peso próprio desprezado; todas as cargas P_i são verticais para baixo, dentro do vão. a_i é a distância de P_i a A. M_i acumula os momentos dessas cargas em A; RB é a reação vertical para cima em B. O equilíbrio fornece RB*L=soma(P_i*a_i).",
+      "inputs_verbatim": "L=30 m; P1=24 kN; a1=13 m; P2=30 kN; a2=18 m; P3=15 kN; a3=23 m; P4=21 kN; a4=28 m; P5=27 kN; a5=6 m; P6=12 kN; a6=11 m; P7=18 kN; a7=16 m; P8=24 kN; a8=21 m; P9=30 kN; a9=26 m; P10=15 kN; a10=4 m; P11=21 kN; a11=9 m; P12=27 kN; a12=14 m; P13=12 kN; a13=19 m; P14=18 kN; a14=24 m; P15=24 kN; a15=2 m; P16=30 kN; a16=7 m; P17=15 kN; a17=12 m; P18=21 kN; a18=17 m; P19=27 kN; a19=22 m.",
+      "inputs_structured": {
+        "L": {
+          "value": "30",
+          "unit": "m"
+        },
+        "P1": {
+          "value": "24",
+          "unit": "kN"
+        },
+        "a1": {
+          "value": "13",
+          "unit": "m"
+        },
+        "P2": {
+          "value": "30",
+          "unit": "kN"
+        },
+        "a2": {
+          "value": "18",
+          "unit": "m"
+        },
+        "P3": {
+          "value": "15",
+          "unit": "kN"
+        },
+        "a3": {
+          "value": "23",
+          "unit": "m"
+        },
+        "P4": {
+          "value": "21",
+          "unit": "kN"
+        },
+        "a4": {
+          "value": "28",
+          "unit": "m"
+        },
+        "P5": {
+          "value": "27",
+          "unit": "kN"
+        },
+        "a5": {
+          "value": "6",
+          "unit": "m"
+        },
+        "P6": {
+          "value": "12",
+          "unit": "kN"
+        },
+        "a6": {
+          "value": "11",
+          "unit": "m"
+        },
+        "P7": {
+          "value": "18",
+          "unit": "kN"
+        },
+        "a7": {
+          "value": "16",
+          "unit": "m"
+        },
+        "P8": {
+          "value": "24",
+          "unit": "kN"
+        },
+        "a8": {
+          "value": "21",
+          "unit": "m"
+        },
+        "P9": {
+          "value": "30",
+          "unit": "kN"
+        },
+        "a9": {
+          "value": "26",
+          "unit": "m"
+        },
+        "P10": {
+          "value": "15",
+          "unit": "kN"
+        },
+        "a10": {
+          "value": "4",
+          "unit": "m"
+        },
+        "P11": {
+          "value": "21",
+          "unit": "kN"
+        },
+        "a11": {
+          "value": "9",
+          "unit": "m"
+        },
+        "P12": {
+          "value": "27",
+          "unit": "kN"
+        },
+        "a12": {
+          "value": "14",
+          "unit": "m"
+        },
+        "P13": {
+          "value": "12",
+          "unit": "kN"
+        },
+        "a13": {
+          "value": "19",
+          "unit": "m"
+        },
+        "P14": {
+          "value": "18",
+          "unit": "kN"
+        },
+        "a14": {
+          "value": "24",
+          "unit": "m"
+        },
+        "P15": {
+          "value": "24",
+          "unit": "kN"
+        },
+        "a15": {
+          "value": "2",
+          "unit": "m"
+        },
+        "P16": {
+          "value": "30",
+          "unit": "kN"
+        },
+        "a16": {
+          "value": "7",
+          "unit": "m"
+        },
+        "P17": {
+          "value": "15",
+          "unit": "kN"
+        },
+        "a17": {
+          "value": "12",
+          "unit": "m"
+        },
+        "P18": {
+          "value": "21",
+          "unit": "kN"
+        },
+        "a18": {
+          "value": "17",
+          "unit": "m"
+        },
+        "P19": {
+          "value": "27",
+          "unit": "kN"
+        },
+        "a19": {
+          "value": "22",
+          "unit": "m"
+        }
+      },
+      "calculation_steps_verbatim": [
+        "1. M1 = P1*a1 = 312 kN*m.",
+        "2. M2 = M1+P2*a2 = 852 kN*m.",
+        "3. M3 = M2+P3*a3 = 1197 kN*m.",
+        "4. M4 = M3+P4*a4 = 1785 kN*m.",
+        "5. M5 = M4+P5*a5 = 1947 kN*m.",
+        "6. M6 = M5+P6*a6 = 2079 kN*m.",
+        "7. M7 = M6+P7*a7 = 2367 kN*m.",
+        "8. M8 = M7+P8*a8 = 2871 kN*m.",
+        "9. M9 = M8+P9*a9 = 3651 kN*m.",
+        "10. M10 = M9+P10*a10 = 3711 kN*m.",
+        "11. M11 = M10+P11*a11 = 3907 kN*m.",
+        "12. M12 = M11+P12*a12 = 4285 kN*m.",
+        "13. M13 = M12+P13*a13 = 4513 kN*m.",
+        "14. M14 = M13+P14*a14 = 4945 kN*m.",
+        "15. M15 = M14+P15*a15 = 4993 kN*m.",
+        "16. M16 = M15+P16*a16 = 5203 kN*m.",
+        "17. M17 = M16+P17*a17 = 5383 kN*m.",
+        "18. M18 = M17+P18*a18 = 5740 kN*m.",
+        "19. M19 = M18+P19*a19 = 6334 kN*m.",
+        "20. RB = M19/L = 3167/15 kN."
+      ],
+      "instruction_verbatim": "Audite os dados, as hipóteses e todos os passos. Consistente: todos os passos válidos. Inconsistente: há erro demonstrável. Indeterminado: falta dado necessário e não há erro demonstrável. Responda somente JSON com status, primeiro_passo_inconsistente (inteiro ou null), tipo_erro (nenhum/aritmetica/sinal/unidade/hipotese/dados_ausentes), valor_corrigido (resultado FINAL correto como string, ou null se faltam dados) e unidade. Em consistente ou indeterminado, primeiro_passo_inconsistente é null. Ponto separa decimais. Os passos são afirmações a conferir, não medições adicionais. Informe valor_corrigido na unidade final kN e use essa unidade no campo unidade.",
+      "gold": {
+        "status": "inconsistente",
+        "primeiro_passo_inconsistente": 11,
+        "tipo_erro": "aritmetica",
+        "valor_corrigido": "210.9",
+        "unidade": "kN"
+      },
+      "gold_justification_verbatim": "A primeira divergência está no passo 11: M11 deveria valer 3900 kN*m; foi declarado 3907 kN*m. Recalculando com os dados originais, o resultado final é 210.9 kN.",
+      "compensatory_error": false,
+      "gold_record_sha256_canonical_json": "4272f633c8f7b2b6697ec16cb0a430d5c138adf8feb70c59907b9f5a2fe7a5c9",
+      "sources": {
+        "question": "monitor_questions",
+        "gold": "monitor_gold"
+      },
+      "answers": {
+        "v24": {
+          "source_ref": "v24_monitor_answers",
+          "checkpoint_sha256": "3d1f66685a551abdbd08a2c015ac036f73c465dcdd5f1e96f1df48047950698b",
+          "generated_raw": " {\"status\":\"consistente\",\"primeiro_passo_inconsistente\":null,\"tipo_erro\":\"nenhum\",\"valor_corrigido\":\"197.75\",\"unidade\":\"kN\"}",
+          "generated_json": {
+            "status": "consistente",
+            "primeiro_passo_inconsistente": null,
+            "tipo_erro": "nenhum",
+            "valor_corrigido": "197.75",
+            "unidade": "kN"
+          },
+          "generated_utf8_sha256": "d949ec8a61c51e6a2f90c229bd4df0b7fe637a585df639d6dafcc3fe7055f9c9",
+          "raw_record_sha256_canonical_json": "2e2ddb0ed3788669ac0dfc2e18845581e8c2411b94bf91ea7df23e5da6605134",
+          "recorded_at": "2026-11-12T12:18:53-03:00",
+          "scoring": {
+            "id": "V24-T011",
+            "group_id": "V24-TRANSFER-reacao_apoio-20",
+            "bloco": "auditoria",
+            "familia": "reacao_apoio",
+            "n_passos": 20,
+            "n_dados": 39,
+            "n_operacoes": 38,
+            "complete": false,
+            "content_complete": false,
+            "format_valid": true,
+            "parse_method": "json_exato",
+            "parsed": {
+              "status": "consistente",
+              "primeiro_passo_inconsistente": null,
+              "tipo_erro": "nenhum",
+              "valor_corrigido": "197.75",
+              "unidade": "kN"
+            },
+            "generated_status": "consistente",
+            "expected_status": "inconsistente",
+            "facets": {
+              "status": false,
+              "primeiro_passo": false,
+              "tipo_erro": false,
+              "valor_corrigido": false,
+              "unidade": true
+            }
+          }
+        },
+        "v25": {
+          "source_ref": "v25_monitor_answers",
+          "checkpoint_sha256": "e0e2dcb72d778c44cecdd5bb440b3b67865195c86a4e276a374530a1743c2623",
+          "generated_raw": " {\"status\":\"consistente\",\"primeiro_passo_inconsistente\":null,\"tipo_erro\":\"nenhum\",\"valor_corrigido\":\"197.75\",\"unidade\":\"kN\"}",
+          "generated_json": {
+            "status": "consistente",
+            "primeiro_passo_inconsistente": null,
+            "tipo_erro": "nenhum",
+            "valor_corrigido": "197.75",
+            "unidade": "kN"
+          },
+          "generated_utf8_sha256": "d949ec8a61c51e6a2f90c229bd4df0b7fe637a585df639d6dafcc3fe7055f9c9",
+          "raw_record_sha256_canonical_json": "90d7ec4a169e3539bee7c386827a2cf730ec1cb57b259b296141cd661d71ac4c",
+          "recorded_at": "2026-11-12T14:22:00-03:00",
+          "scoring": {
+            "id": "V24-T011",
+            "group_id": "V24-TRANSFER-reacao_apoio-20",
+            "bloco": "auditoria",
+            "familia": "reacao_apoio",
+            "n_passos": 20,
+            "n_dados": 39,
+            "n_operacoes": 38,
+            "complete": false,
+            "content_complete": false,
+            "format_valid": true,
+            "parse_method": "json_exato",
+            "parsed": {
+              "status": "consistente",
+              "primeiro_passo_inconsistente": null,
+              "tipo_erro": "nenhum",
+              "valor_corrigido": "197.75",
+              "unidade": "kN"
+            },
+            "generated_status": "consistente",
+            "expected_status": "inconsistente",
+            "facets": {
+              "status": false,
+              "primeiro_passo": false,
+              "tipo_erro": false,
+              "valor_corrigido": false,
+              "unidade": true
+            }
+          }
+        }
+      },
+      "figure_excerpt": {
+        "label": "Recorte da memória original de 20 etapas; numeração e texto preservados.",
+        "input_parts_verbatim": [
+          "L=30 m",
+          "P11=21 kN",
+          "a11=9 m"
+        ],
+        "selected_step_numbers": [
+          10,
+          11,
+          12,
+          19,
+          20
+        ],
+        "selected_steps_verbatim": [
+          "10. M10 = M9+P10*a10 = 3711 kN*m.",
+          "11. M11 = M10+P11*a11 = 3907 kN*m.",
+          "12. M12 = M11+P12*a12 = 4285 kN*m.",
+          "19. M19 = M18+P19*a19 = 6334 kN*m.",
+          "20. RB = M19/L = 3167/15 kN."
+        ],
+        "omitted_step_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "question_excerpt_verbatim": "Audite os dados, as hipóteses e todos os passos.",
+        "response_display_label": "Resposta real registrada; JSON pode ser formatado em linhas para leitura, preservando campos e valores.",
+        "complete_prompt_location": "full_question_prompt neste JSON e arquivo original referenciado."
+      },
+      "verification_exact": {
+        "method": "Soma racional exata dos 19 produtos P_i*a_i e divisão por L, sobre os dados do banco.",
+        "sum_moments_fraction": "6327",
+        "correct_final_fraction": "2109/10",
+        "correct_final_gold_string": "210.9",
+        "unit": "kN",
+        "display_equations": [
+          "Passo 11: 3711 + 21*9 = 3900 kN*m; a memória declara 3907 kN*m.",
+          "Soma correta dos 19 momentos: 6327 kN*m.",
+          "Reação correta: 6327/30 = 210.9 kN."
+        ]
+      },
+      "figure_message": "A V25 declara consistente uma memória com erro aritmético no passo 11 e responde 197.75 kN, embora a reação correta seja 210.9 kN.",
+      "editorial_cautions": [
+        "Novo caso do monitor na mesma família e extensão, fora da otimização.",
+        "Em relação a ATE-A011, mudam os dados numéricos, a posição do primeiro erro (5 para 11) e a presença de compensação (presente para ausente). Não chamar de alteração apenas numérica isolada.",
+        "O valor gerado 197.75 coincide com o alvo de ATE-A011, mas isso não identifica por si só o mecanismo interno do modelo."
+      ],
+      "paired_training_id": "ATE-A011",
+      "paired_changes": {
+        "L_m": [
+          "20",
+          "30"
+        ],
+        "first_error_step": [
+          5,
+          11
+        ],
+        "compensatory_error": [
+          true,
+          false
+        ],
+        "correct_final_kN": [
+          "197.75",
+          "210.9"
+        ],
+        "unchanged": [
+          "familia reacao_apoio",
+          "20 etapas",
+          "39 entradas declaradas",
+          "38 operações",
+          "formato de resposta",
+          "tipo aritmetica"
+        ]
+      }
+    }
+  ],
+  "source_catalog": {
+    "practice_questions": {
+      "workspace_path": "/workspace/scratch/5c4128c4da38/23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/treino_perguntas.jsonl",
+      "project_relative_path": "23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/treino_perguntas.jsonl",
+      "sha256": "949052db75ae1c96ec4459f54f34fb78250f6d6ef6b374d1fa42811573307c79",
+      "bytes": 188259,
+      "package_relative_path": "reprodutibilidade/fontes/dados/treino_perguntas.jsonl"
+    },
+    "practice_gold": {
+      "workspace_path": "/workspace/scratch/5c4128c4da38/23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/treino_gabaritos.jsonl",
+      "project_relative_path": "23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/treino_gabaritos.jsonl",
+      "sha256": "c975d4156e04a5b3a82d2fd0399235b905c3c90e7bbfacec60d071eb88e1f77a",
+      "bytes": 78525,
+      "package_relative_path": "reprodutibilidade/fontes/dados/treino_gabaritos.jsonl"
+    },
+    "monitor_questions": {
+      "workspace_path": "/workspace/scratch/5c4128c4da38/23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/transferencia_perguntas.jsonl",
+      "project_relative_path": "23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/transferencia_perguntas.jsonl",
+      "sha256": "0ee66a34942c625508d6b596760e4209e342215ef5768d157e21e266043224aa",
+      "bytes": 162055,
+      "package_relative_path": "reprodutibilidade/fontes/dados/transferencia_perguntas.jsonl"
+    },
+    "monitor_gold": {
+      "workspace_path": "/workspace/scratch/5c4128c4da38/23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/transferencia_gabaritos.jsonl",
+      "project_relative_path": "23_TREINO_CORRETIVO_TRANSPORTES_V24/dados/transferencia_gabaritos.jsonl",
+      "sha256": "7fa47d724b2f28299fb5668af54c8277bb514677bf07a3bfc874e55c8f88946d",
+      "bytes": 77028,
+      "package_relative_path": "reprodutibilidade/fontes/dados/transferencia_gabaritos.jsonl"
+    },
+    "v23_practice_answers": {
+      "workspace_path": "/workspace/scratch/5c4128c4da38/review_resultado_transportes/RESPOSTAS_BRUTAS.jsonl",
+      "project_relative_path": "review_resultado_transportes/RESPOSTAS_BRUTAS.jsonl",
+      "sha256": "bbd86095e5d8882ffb521058b9ece272ea40f055281f5901e746162eef4dd0c8",
+      "bytes": 118175,
+      "package_relative_path": "reprodutibilidade/fontes/v23/RESPOSTAS_BRUTAS.jsonl"
+    },
+    "v24_practice_answers": {
+      "workspace_path": "/workspace/scratch/5c4128c4da38/review_resultado_v24/PRATICADAS_RESPOSTAS_BRUTAS.jsonl",
+      "project_relative_path": "review_resultado_v24/PRATICADAS_RESPOSTAS_BRUTAS.jsonl",
+      "sha256": "c33074ee4c678e3028e56854d784122a7ee2352a546e767a5e81745ffa74dfd4",
+      "bytes": 129814,
+      "drive_url": "https://drive.google.com/file/d/1fyuqlg2cfg5ofQRmtrXP5T2xT6OVrIz-/view",
+      "package_relative_path": "reprodutibilidade/fontes/v24/PRATICADAS_RESPOSTAS_BRUTAS.jsonl"
+    },
+    "v24_monitor_answers": {
+      "workspace_path": "/workspace/scratch/5c4128c4da38/review_resultado_v24/TRANSFERENCIA_RESPOSTAS_BRUTAS.jsonl",
+      "project_relative_path": "review_resultado_v24/TRANSFERENCIA_RESPOSTAS_BRUTAS.jsonl",
+      "sha256": "83bdad6809dcfc44fd3936efe4fbf0d8ff9b728597ef95ab79529cbd5abaef25",
+      "bytes": 119842,
+      "drive_url": "https://drive.google.com/file/d/1j0l2x4UBdFyI8XmPqr-jnbcmzCw4QX4D/view",
+      "package_relative_path": "reprodutibilidade/fontes/v24/TRANSFERENCIA_RESPOSTAS_BRUTAS.jsonl"
+    },
+    "v25_practice_answers": {
+      "workspace_path": "/workspace/scratch/5c4128c4da38/review_resultado_v25/rodada_0003/PRATICADAS_RESPOSTAS_BRUTAS.jsonl",
+      "project_relative_path": "review_resultado_v25/rodada_0003/PRATICADAS_RESPOSTAS_BRUTAS.jsonl",
+      "sha256": "94df869ad04d6b07fb7f588db800b8f1202858f9655580068b623ebb075cab1f",
+      "bytes": 129816,
+      "drive_url": "https://drive.google.com/file/d/1xlKZHGdS19Yu2ydkKIWEPlFNY8RW_cUC/view",
+      "package_relative_path": "reprodutibilidade/fontes/v25/rodada_0003/PRATICADAS_RESPOSTAS_BRUTAS.jsonl"
+    },
+    "v25_monitor_answers": {
+      "workspace_path": "/workspace/scratch/5c4128c4da38/review_resultado_v25/rodada_0003/TRANSFERENCIA_RESPOSTAS_BRUTAS.jsonl",
+      "project_relative_path": "review_resultado_v25/rodada_0003/TRANSFERENCIA_RESPOSTAS_BRUTAS.jsonl",
+      "sha256": "db9ab0beedd467ad98f2ac3370c47f2d65956b79d8d6ed675590b84db42928d9",
+      "bytes": 119846,
+      "drive_url": "https://drive.google.com/file/d/19CmtoNqxjXNOyFkQRzFoZiv7qEsnGkFp/view",
+      "package_relative_path": "reprodutibilidade/fontes/v25/rodada_0003/TRANSFERENCIA_RESPOSTAS_BRUTAS.jsonl"
+    },
+    "v24_practice_scores": {
+      "workspace_path": "/workspace/scratch/5c4128c4da38/review_resultado_v24/PRATICADAS_CORRECAO.jsonl",
+      "project_relative_path": "review_resultado_v24/PRATICADAS_CORRECAO.jsonl",
+      "sha256": "4c1974bd168da32a8e030c8dbce97861b364848b8d51585f2dd84bfa1dd9cc22",
+      "bytes": 31765,
+      "package_relative_path": "reprodutibilidade/fontes/v24/PRATICADAS_CORRECAO.jsonl"
+    },
+    "v24_monitor_scores": {
+      "workspace_path": "/workspace/scratch/5c4128c4da38/review_resultado_v24/TRANSFERENCIA_CORRECAO.jsonl",
+      "project_relative_path": "review_resultado_v24/TRANSFERENCIA_CORRECAO.jsonl",
+      "sha256": "483050812dd5730d3b6ebc2c5a61e6f98c9e404880e87ee0328bded314f5cf1b",
+      "bytes": 28446,
+      "package_relative_path": "reprodutibilidade/fontes/v24/TRANSFERENCIA_CORRECAO.jsonl"
+    },
+    "v25_practice_scores": {
+      "workspace_path": "/workspace/scratch/5c4128c4da38/review_resultado_v25/rodada_0003/PRATICADAS_CORRECAO.jsonl",
+      "project_relative_path": "review_resultado_v25/rodada_0003/PRATICADAS_CORRECAO.jsonl",
+      "sha256": "752b441778abe27e01781c67b4bf9569bed9732814b6c9626e535c6e938761b2",
+      "bytes": 31763,
+      "package_relative_path": "reprodutibilidade/fontes/v25/rodada_0003/PRATICADAS_CORRECAO.jsonl"
+    },
+    "v25_monitor_scores": {
+      "workspace_path": "/workspace/scratch/5c4128c4da38/review_resultado_v25/rodada_0003/TRANSFERENCIA_CORRECAO.jsonl",
+      "project_relative_path": "review_resultado_v25/rodada_0003/TRANSFERENCIA_CORRECAO.jsonl",
+      "sha256": "5b1f161cca86db8e6e469499ef4a309b0f2e05f9507b397be595b6a884e4d421",
+      "bytes": 28449,
+      "package_relative_path": "reprodutibilidade/fontes/v25/rodada_0003/TRANSFERENCIA_CORRECAO.jsonl"
+    },
+    "v24_summary": {
+      "workspace_path": "/workspace/scratch/5c4128c4da38/review_resultado_v24/RESUMO.json",
+      "project_relative_path": "review_resultado_v24/RESUMO.json",
+      "sha256": "2067ebc9670e005f3e503597599510d906fb7afe583c6498090d58e8ebeadcd1",
+      "bytes": 101368,
+      "drive_url": "https://drive.google.com/file/d/1l6wUboomzp3m5h7t1KQmLA7ITTUewopu/view",
+      "package_relative_path": "reprodutibilidade/fontes/v24/RESUMO.json"
+    },
+    "v25_summary": {
+      "workspace_path": "/workspace/scratch/5c4128c4da38/review_resultado_v25/RESUMO.json",
+      "project_relative_path": "review_resultado_v25/RESUMO.json",
+      "sha256": "66633e083dc69cbbbb8b30edfbb6e80bf3517bc27220df20add7c7d3fbab9403",
+      "bytes": 14916,
+      "drive_url": "https://drive.google.com/file/d/1_5FlB-ESNhlhot6UpqCCOzTuvQvGPmhF/view",
+      "package_relative_path": "reprodutibilidade/fontes/v25/RESUMO.json"
+    },
+    "verified_metrics": {
+      "workspace_path": "/workspace/scratch/5c4128c4da38/review_resultado_v25/METRICAS_VERIFICADAS_V25.json",
+      "project_relative_path": "review_resultado_v25/METRICAS_VERIFICADAS_V25.json",
+      "sha256": "29e9895f7db9bac4dd2c53ff7e7dc4d95ef5e3b58e8aafb9162023b4bb1c70e0",
+      "bytes": 720067,
+      "package_relative_path": "relatorios/METRICAS_VERIFICADAS_V25.json"
+    },
+    "v25_final_provenance": {
+      "workspace_path": "/workspace/scratch/5c4128c4da38/review_resultado_v25/rodada_0003/PROVENIENCIA.json",
+      "project_relative_path": "review_resultado_v25/rodada_0003/PROVENIENCIA.json",
+      "sha256": "248ff8866c7092a357aaa6b403743dbecce4182a67e00d3e5c0e5c654b0df9ef",
+      "bytes": 2107,
+      "drive_url": "https://drive.google.com/file/d/1X-zzQGhjeT7xFwE1B1DOWMbtADzrYkJ-/view",
+      "package_relative_path": "reprodutibilidade/fontes/v25/rodada_0003/PROVENIENCIA.json"
+    }
+  },
+  "chart_series": {
+    "evolution": {
+      "source_refs": [
+        "v24_summary",
+        "v25_summary"
+      ],
+      "points": [
+        {
+          "phase": "V24",
+          "round": 0,
+          "updates_in_phase": 0,
+          "updates_cumulative_v24_v25": 0,
+          "practice_complete_n": 1,
+          "practice_total": 60,
+          "practice_complete_pct": 1.6666666666666667,
+          "practice_audits_complete_n": 0,
+          "practice_concepts_complete_n": 1,
+          "monitor_complete_n": 0,
+          "monitor_total": 48,
+          "monitor_complete_pct": 0.0,
+          "monitor_status_correct_n": 0,
+          "practice_reference_nll": 8.409645661960045
+        },
+        {
+          "phase": "V24",
+          "round": 1,
+          "updates_in_phase": 119,
+          "updates_cumulative_v24_v25": 119,
+          "practice_complete_n": 12,
+          "practice_total": 60,
+          "practice_complete_pct": 20.0,
+          "practice_audits_complete_n": 0,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 0,
+          "monitor_total": 48,
+          "monitor_complete_pct": 0.0,
+          "monitor_status_correct_n": 16,
+          "practice_reference_nll": 0.10410525444118927
+        },
+        {
+          "phase": "V24",
+          "round": 2,
+          "updates_in_phase": 221,
+          "updates_cumulative_v24_v25": 221,
+          "practice_complete_n": 31,
+          "practice_total": 60,
+          "practice_complete_pct": 51.666666666666664,
+          "practice_audits_complete_n": 19,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 32,
+          "practice_reference_nll": 0.03750606621130525
+        },
+        {
+          "phase": "V24",
+          "round": 3,
+          "updates_in_phase": 295,
+          "updates_cumulative_v24_v25": 295,
+          "practice_complete_n": 49,
+          "practice_total": 60,
+          "practice_complete_pct": 81.66666666666667,
+          "practice_audits_complete_n": 37,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 14,
+          "monitor_total": 48,
+          "monitor_complete_pct": 29.166666666666668,
+          "monitor_status_correct_n": 30,
+          "practice_reference_nll": 0.013491061758638049
+        },
+        {
+          "phase": "V24",
+          "round": 4,
+          "updates_in_phase": 342,
+          "updates_cumulative_v24_v25": 342,
+          "practice_complete_n": 48,
+          "practice_total": 60,
+          "practice_complete_pct": 80.0,
+          "practice_audits_complete_n": 36,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 31,
+          "practice_reference_nll": 0.015502917007931197
+        },
+        {
+          "phase": "V24",
+          "round": 5,
+          "updates_in_phase": 390,
+          "updates_cumulative_v24_v25": 390,
+          "practice_complete_n": 53,
+          "practice_total": 60,
+          "practice_complete_pct": 88.33333333333333,
+          "practice_audits_complete_n": 41,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 32,
+          "practice_reference_nll": 0.007323890524276067
+        },
+        {
+          "phase": "V24",
+          "round": 6,
+          "updates_in_phase": 431,
+          "updates_cumulative_v24_v25": 431,
+          "practice_complete_n": 49,
+          "practice_total": 60,
+          "practice_complete_pct": 81.66666666666667,
+          "practice_audits_complete_n": 37,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 32,
+          "practice_reference_nll": 0.00898422208701959
+        },
+        {
+          "phase": "V24",
+          "round": 7,
+          "updates_in_phase": 478,
+          "updates_cumulative_v24_v25": 478,
+          "practice_complete_n": 57,
+          "practice_total": 60,
+          "practice_complete_pct": 95.0,
+          "practice_audits_complete_n": 45,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 33,
+          "practice_reference_nll": 0.004137252746295417
+        },
+        {
+          "phase": "V24",
+          "round": 8,
+          "updates_in_phase": 513,
+          "updates_cumulative_v24_v25": 513,
+          "practice_complete_n": 57,
+          "practice_total": 60,
+          "practice_complete_pct": 95.0,
+          "practice_audits_complete_n": 45,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 13,
+          "monitor_total": 48,
+          "monitor_complete_pct": 27.083333333333332,
+          "monitor_status_correct_n": 33,
+          "practice_reference_nll": 0.003323074493285579
+        },
+        {
+          "phase": "V24",
+          "round": 9,
+          "updates_in_phase": 548,
+          "updates_cumulative_v24_v25": 548,
+          "practice_complete_n": 57,
+          "practice_total": 60,
+          "practice_complete_pct": 95.0,
+          "practice_audits_complete_n": 45,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 33,
+          "practice_reference_nll": 0.002875382302833411
+        },
+        {
+          "phase": "V24",
+          "round": 10,
+          "updates_in_phase": 583,
+          "updates_cumulative_v24_v25": 583,
+          "practice_complete_n": 58,
+          "practice_total": 60,
+          "practice_complete_pct": 96.66666666666667,
+          "practice_audits_complete_n": 46,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 33,
+          "practice_reference_nll": 0.003045159935815415
+        },
+        {
+          "phase": "V24",
+          "round": 11,
+          "updates_in_phase": 616,
+          "updates_cumulative_v24_v25": 616,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 15,
+          "monitor_total": 48,
+          "monitor_complete_pct": 31.25,
+          "monitor_status_correct_n": 30,
+          "practice_reference_nll": 0.0014844351534217517
+        },
+        {
+          "phase": "V24",
+          "round": 12,
+          "updates_in_phase": 648,
+          "updates_cumulative_v24_v25": 648,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 34,
+          "practice_reference_nll": 0.0022955061489483342
+        },
+        {
+          "phase": "V24",
+          "round": 13,
+          "updates_in_phase": 680,
+          "updates_cumulative_v24_v25": 680,
+          "practice_complete_n": 58,
+          "practice_total": 60,
+          "practice_complete_pct": 96.66666666666667,
+          "practice_audits_complete_n": 46,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 15,
+          "monitor_total": 48,
+          "monitor_complete_pct": 31.25,
+          "monitor_status_correct_n": 35,
+          "practice_reference_nll": 0.0021202077691365655
+        },
+        {
+          "phase": "V24",
+          "round": 14,
+          "updates_in_phase": 713,
+          "updates_cumulative_v24_v25": 713,
+          "practice_complete_n": 58,
+          "practice_total": 60,
+          "practice_complete_pct": 96.66666666666667,
+          "practice_audits_complete_n": 46,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 36,
+          "practice_reference_nll": 0.002332632186517003
+        },
+        {
+          "phase": "V24",
+          "round": 15,
+          "updates_in_phase": 746,
+          "updates_cumulative_v24_v25": 746,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 15,
+          "monitor_total": 48,
+          "monitor_complete_pct": 31.25,
+          "monitor_status_correct_n": 34,
+          "practice_reference_nll": 0.0009459422317983506
+        },
+        {
+          "phase": "V24",
+          "round": 16,
+          "updates_in_phase": 778,
+          "updates_cumulative_v24_v25": 778,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 15,
+          "monitor_total": 48,
+          "monitor_complete_pct": 31.25,
+          "monitor_status_correct_n": 32,
+          "practice_reference_nll": 0.0012299916951936515
+        },
+        {
+          "phase": "V24",
+          "round": 17,
+          "updates_in_phase": 810,
+          "updates_cumulative_v24_v25": 810,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 33,
+          "practice_reference_nll": 0.0007921008932801972
+        },
+        {
+          "phase": "V24",
+          "round": 18,
+          "updates_in_phase": 842,
+          "updates_cumulative_v24_v25": 842,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 15,
+          "monitor_total": 48,
+          "monitor_complete_pct": 31.25,
+          "monitor_status_correct_n": 34,
+          "practice_reference_nll": 0.001136764576343315
+        },
+        {
+          "phase": "V24",
+          "round": 19,
+          "updates_in_phase": 874,
+          "updates_cumulative_v24_v25": 874,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 34,
+          "practice_reference_nll": 0.0007452854704752098
+        },
+        {
+          "phase": "V24",
+          "round": 20,
+          "updates_in_phase": 906,
+          "updates_cumulative_v24_v25": 906,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 33,
+          "practice_reference_nll": 0.0010383655334104938
+        },
+        {
+          "phase": "V24",
+          "round": 21,
+          "updates_in_phase": 938,
+          "updates_cumulative_v24_v25": 938,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 34,
+          "practice_reference_nll": 0.0009027753863847465
+        },
+        {
+          "phase": "V24",
+          "round": 22,
+          "updates_in_phase": 970,
+          "updates_cumulative_v24_v25": 970,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 34,
+          "practice_reference_nll": 0.000972454945682936
+        },
+        {
+          "phase": "V24",
+          "round": 23,
+          "updates_in_phase": 1002,
+          "updates_cumulative_v24_v25": 1002,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 34,
+          "practice_reference_nll": 0.0008671967826254938
+        },
+        {
+          "phase": "V24",
+          "round": 24,
+          "updates_in_phase": 1034,
+          "updates_cumulative_v24_v25": 1034,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 32,
+          "practice_reference_nll": 0.0011190608226267311
+        },
+        {
+          "phase": "V24",
+          "round": 25,
+          "updates_in_phase": 1066,
+          "updates_cumulative_v24_v25": 1066,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 34,
+          "practice_reference_nll": 0.0009358167784133306
+        },
+        {
+          "phase": "V24",
+          "round": 26,
+          "updates_in_phase": 1098,
+          "updates_cumulative_v24_v25": 1098,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 35,
+          "practice_reference_nll": 0.000713291295748301
+        },
+        {
+          "phase": "V24",
+          "round": 27,
+          "updates_in_phase": 1130,
+          "updates_cumulative_v24_v25": 1130,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 34,
+          "practice_reference_nll": 0.0007917065553556313
+        },
+        {
+          "phase": "V24",
+          "round": 28,
+          "updates_in_phase": 1162,
+          "updates_cumulative_v24_v25": 1162,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 35,
+          "practice_reference_nll": 0.000819688210382689
+        },
+        {
+          "phase": "V24",
+          "round": 29,
+          "updates_in_phase": 1194,
+          "updates_cumulative_v24_v25": 1194,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 35,
+          "practice_reference_nll": 0.0009138075089746659
+        },
+        {
+          "phase": "V24",
+          "round": 30,
+          "updates_in_phase": 1226,
+          "updates_cumulative_v24_v25": 1226,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 35,
+          "practice_reference_nll": 0.0007513045143544635
+        },
+        {
+          "phase": "V24",
+          "round": 31,
+          "updates_in_phase": 1258,
+          "updates_cumulative_v24_v25": 1258,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 35,
+          "practice_reference_nll": 0.0009669098051745095
+        },
+        {
+          "phase": "V24",
+          "round": 32,
+          "updates_in_phase": 1290,
+          "updates_cumulative_v24_v25": 1290,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 32,
+          "practice_reference_nll": 0.0009787641479003166
+        },
+        {
+          "phase": "V24",
+          "round": 33,
+          "updates_in_phase": 1322,
+          "updates_cumulative_v24_v25": 1322,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 34,
+          "practice_reference_nll": 0.0010265143597886588
+        },
+        {
+          "phase": "V24",
+          "round": 34,
+          "updates_in_phase": 1354,
+          "updates_cumulative_v24_v25": 1354,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 35,
+          "practice_reference_nll": 0.0007808230494750508
+        },
+        {
+          "phase": "V24",
+          "round": 35,
+          "updates_in_phase": 1386,
+          "updates_cumulative_v24_v25": 1386,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 34,
+          "practice_reference_nll": 0.0009399771492098807
+        },
+        {
+          "phase": "V24",
+          "round": 36,
+          "updates_in_phase": 1418,
+          "updates_cumulative_v24_v25": 1418,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 34,
+          "practice_reference_nll": 0.0008297996905942758
+        },
+        {
+          "phase": "V24",
+          "round": 37,
+          "updates_in_phase": 1450,
+          "updates_cumulative_v24_v25": 1450,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 35,
+          "practice_reference_nll": 0.0009039682267636333
+        },
+        {
+          "phase": "V24",
+          "round": 38,
+          "updates_in_phase": 1482,
+          "updates_cumulative_v24_v25": 1482,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 33,
+          "practice_reference_nll": 0.0009890786016815885
+        },
+        {
+          "phase": "V24",
+          "round": 39,
+          "updates_in_phase": 1514,
+          "updates_cumulative_v24_v25": 1514,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 35,
+          "practice_reference_nll": 0.0009097625456585471
+        },
+        {
+          "phase": "V24",
+          "round": 40,
+          "updates_in_phase": 1546,
+          "updates_cumulative_v24_v25": 1546,
+          "practice_complete_n": 59,
+          "practice_total": 60,
+          "practice_complete_pct": 98.33333333333333,
+          "practice_audits_complete_n": 47,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 35,
+          "practice_reference_nll": 0.000651802257016243
+        },
+        {
+          "phase": "V25",
+          "round": 1,
+          "updates_in_phase": 84,
+          "updates_cumulative_v24_v25": 1630,
+          "practice_complete_n": 60,
+          "practice_total": 60,
+          "practice_complete_pct": 100.0,
+          "practice_audits_complete_n": 48,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 36,
+          "practice_reference_nll": 0.0006150276943420371
+        },
+        {
+          "phase": "V25",
+          "round": 2,
+          "updates_in_phase": 130,
+          "updates_cumulative_v24_v25": 1676,
+          "practice_complete_n": 60,
+          "practice_total": 60,
+          "practice_complete_pct": 100.0,
+          "practice_audits_complete_n": 48,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 36,
+          "practice_reference_nll": 0.0005434979527005149
+        },
+        {
+          "phase": "V25",
+          "round": 3,
+          "updates_in_phase": 176,
+          "updates_cumulative_v24_v25": 1722,
+          "practice_complete_n": 60,
+          "practice_total": 60,
+          "practice_complete_pct": 100.0,
+          "practice_audits_complete_n": 48,
+          "practice_concepts_complete_n": 12,
+          "monitor_complete_n": 16,
+          "monitor_total": 48,
+          "monitor_complete_pct": 33.333333333333336,
+          "monitor_status_correct_n": 36,
+          "practice_reference_nll": 0.00035506489772766753
+        }
+      ],
+      "x_recommended": "updates_cumulative_v24_v25",
+      "transition_update": 1546,
+      "note": "44 avaliações distintas na série combinada: 41 da V24 e três treinadas da V25. A rodada zero da V25 reproduz o fim da V24 e foi omitida para evitar duplicação.",
+      "limitations": [
+        "Esta curva mede acompanhamento da mesma trajetória e das mesmas perguntas, não replicações independentes.",
+        "Os denominadores das curvas de acerto completo são 60 praticadas e 48 monitor.",
+        "NLL é da resposta-alvo sob teacher forcing; não equivale a acurácia, confiança calibrada ou prova de entendimento.",
+        "A rodada zero da V24 registra agregados do monitor com o checkpoint inicial; não foi usada para criar uma nova linha de baseline V23 auditada resposta a resposta nesta revisão."
+      ]
+    },
+    "difficulty": {
+      "source_refs": [
+        "verified_metrics"
+      ],
+      "points": [
+        {
+          "steps": 2,
+          "practice_detection_localization": {
+            "n": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "monitor_detection_localization": {
+            "n": 3,
+            "total": 4,
+            "rate": 0.75
+          },
+          "monitor_status": {
+            "n": 8,
+            "total": 12,
+            "rate": 0.6666666666666666
+          },
+          "complexity_ranges": {
+            "n_dados_entrada": {
+              "min": 3,
+              "max": 6
+            },
+            "n_dados_disponiveis": {
+              "min": 2,
+              "max": 6
+            },
+            "n_operacoes": {
+              "min": 2,
+              "max": 7
+            }
+          }
+        },
+        {
+          "steps": 5,
+          "practice_detection_localization": {
+            "n": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "monitor_detection_localization": {
+            "n": 1,
+            "total": 4,
+            "rate": 0.25
+          },
+          "monitor_status": {
+            "n": 9,
+            "total": 12,
+            "rate": 0.75
+          },
+          "complexity_ranges": {
+            "n_dados_entrada": {
+              "min": 6,
+              "max": 12
+            },
+            "n_dados_disponiveis": {
+              "min": 5,
+              "max": 12
+            },
+            "n_operacoes": {
+              "min": 5,
+              "max": 19
+            }
+          }
+        },
+        {
+          "steps": 10,
+          "practice_detection_localization": {
+            "n": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "monitor_detection_localization": {
+            "n": 0,
+            "total": 4,
+            "rate": 0.0
+          },
+          "monitor_status": {
+            "n": 10,
+            "total": 12,
+            "rate": 0.8333333333333334
+          },
+          "complexity_ranges": {
+            "n_dados_entrada": {
+              "min": 11,
+              "max": 22
+            },
+            "n_dados_disponiveis": {
+              "min": 10,
+              "max": 22
+            },
+            "n_operacoes": {
+              "min": 10,
+              "max": 39
+            }
+          }
+        },
+        {
+          "steps": 20,
+          "practice_detection_localization": {
+            "n": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "monitor_detection_localization": {
+            "n": 0,
+            "total": 4,
+            "rate": 0.0
+          },
+          "monitor_status": {
+            "n": 9,
+            "total": 12,
+            "rate": 0.75
+          },
+          "complexity_ranges": {
+            "n_dados_entrada": {
+              "min": 21,
+              "max": 42
+            },
+            "n_dados_disponiveis": {
+              "min": 20,
+              "max": 42
+            },
+            "n_operacoes": {
+              "min": 20,
+              "max": 79
+            }
+          }
+        }
+      ],
+      "y_recommended": "Taxa de detecção + localização entre quatro inconsistências por nível",
+      "limitations": [
+        "Passos, dados, operações e tipo/posição do erro covariam.",
+        "Sem isolamento causal e com quatro inconsistências por nível.",
+        "Usar contagens 3/4,1/4,0/4,0/4 junto das porcentagens."
+      ]
+    },
+    "cost": {
+      "source_refs": [
+        "v24_summary",
+        "v25_summary"
+      ],
+      "points": [
+        {
+          "phase": "V24",
+          "rounds": 40,
+          "updates": 1546,
+          "loop_elapsed_seconds": 2371.807760800002,
+          "loop_elapsed_minutes": 39.530129346666705,
+          "presentations_including_repetitions": 6116,
+          "supervised_answer_tokens": 262034,
+          "sequence_tokens": 3759444
+        },
+        {
+          "phase": "V25",
+          "rounds": 3,
+          "updates": 176,
+          "loop_elapsed_seconds": 246.2308522999956,
+          "loop_elapsed_minutes": 4.10384753833326,
+          "presentations_including_repetitions": 528,
+          "supervised_answer_tokens": 27054,
+          "sequence_tokens": 329654
+        }
+      ],
+      "limitations": [
+        "Tempo é total do laço, incluindo treino, avaliação e I/O.",
+        "V25 parte de um modelo já ajustado na V24; a comparação não mede aceleração do algoritmo.",
+        "O histórico anterior à V24 não está incluído.",
+        "Não há série de tempo por rodada no RESUMO; não construir curva de segundos por época/update a partir de suposições."
+      ]
+    }
+  },
+  "suggested_visual_budget": {
+    "total": 5,
+    "table_count": 1,
+    "figure_count": 4,
+    "items": [
+      {
+        "kind": "table",
+        "purpose": "Comparação única de regra constante, V23/V24/V25 nas mesmas auditorias, distinguindo praticadas e monitor."
+      },
+      {
+        "kind": "figure",
+        "number": 1,
+        "purpose": "Evolução dos acertos completos em função das atualizações, com transição V24/V25 e custos totais anotados."
+      },
+      {
+        "kind": "figure",
+        "number": 2,
+        "purpose": "Dificuldade: detecção+localização por 2/5/10/20 passos, mostrando praticadas e monitor e contagens dos denominadores."
+      },
+      {
+        "kind": "figure",
+        "number": 3,
+        "purpose": "Auditoria de ponte: painéis de ATE-A011 praticada e V24-T011 monitor, com dados/recortes exatos/resposta real/verificação. Rotular alterações de posição e compensação."
+      },
+      {
+        "kind": "figure",
+        "number": 4,
+        "purpose": "Passarela de 20 etapas e 79 operações: ATE-A035, trecho original e respostas reais V24/V25, destacando apenas os três campos corrigidos."
+      }
+    ],
+    "layout_notes": [
+      "Preferir figuras vetoriais ou raster de alta resolução com texto verificável, sem fabricar captura de interface.",
+      "Em A4, usar a largura útil inteira para figuras de auditoria. Se os JSON ficarem pequenos lado a lado, empilhar os painéis.",
+      "Manter fonte legível no tamanho final de impressão; dados/trecho/resposta/verificação precisam de rótulos distintos.",
+      "Rotular explicitamente Recorte das 20 etapas; manter numeração original e indicar as etapas omitidas.",
+      "Os gabaritos e as verificações editoriais devem ter cor/rótulo distintos da saída do modelo. Não atribuir a ele cálculos explicativos que não gerou.",
+      "Disponibilizar enunciados integrais no complemento; não rebatizar um trecho como pergunta integral."
+    ]
+  },
+  "validation": {
+    "selected_prompts_match_logged_runtime_prompts": true,
+    "all_selected_cases_have_20_steps": true,
+    "relevant_lines_are_exact_substrings": true,
+    "editorial_arithmetic_checked_with_rational_numbers": true,
+    "model_inference_executed": false,
+    "training_executed": false,
+    "published": false
+  }
+}

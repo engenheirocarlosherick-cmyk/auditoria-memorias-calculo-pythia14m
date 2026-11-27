@@ -1,0 +1,30 @@
+{
+  "track": "estruturas",
+  "parameters": 14067712,
+  "selection_scope": "TREINO_PRATICADO",
+  "status": "META_ATINGIDA",
+  "round": 3,
+  "global_step": 176,
+  "snapshot": {
+    "path": "G:\\Meu Drive\\MACHINE LEARNING\\24_REFINO_EM_GRUPOS_TRANSPORTES_V25\\execucoes\\V25_20261112T141803_0618c7\\pesos\\rodada_0003_cb0ada6fda.safetensors",
+    "sha256": "e0e2dcb72d778c44cecdd5bb440b3b67865195c86a4e276a374530a1743c2623",
+    "parameters": 14067712,
+    "tokenizer_sha256": "d4c0d99d84af59e9126913fafe5210822963e9a3065ee43e6833b358b0c2f825",
+    "config_sha256": "297261664f04a36dbd37bc3ab9b515f7e2b812fa2b08939d181d939ede477adf",
+    "origin_checkpoint_sha256": "3d1f66685a551abdbd08a2c015ac036f73c465dcdd5f1e96f1df48047950698b"
+  },
+  "practice": {
+    "n": 60,
+    "complete": 60,
+    "concept_n": 12,
+    "concept_complete": 12,
+    "audit_n": 48,
+    "audit_complete": 48,
+    "format_valid": 48,
+    "status_correct": 48,
+    "facets_correct": 252,
+    "wrong_ids": [],
+    "nll": 0.00035506489772766753
+  },
+  "transfer_used_for_selection": false
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "transportes-estruturas-inferencia-v1",
+  "checkpoint_sha256": "b8899ff810d985b8b22c5ed5e6d7e03000bcad49b9de7539b7879c27b7922f40",
+  "questions_sha256": "aebc12772bda46da15f71e1c2c78ec9195ab6f859b09e7f995905570ce0c639c",
+  "golds_sha256": "c975d4156e04a5b3a82d2fd0399235b905c3c90e7bbfacec60d071eb88e1f77a",
+  "v23_code_sha256": "a72e3f5462e6cceb4ccc9539fc74bfdebb368799b20ad770f43c69800d4bb622",
+  "runner_sha256": "d1cc7d743a473fecb69f376da99a5dfea4257db2958d56c1e1265956e54658d2",
+  "scorer_sha256": "6bdde5435d2bc7241d211d6cc045d9aa78c83a95dddffa910f439f72cf3cc624",
+  "inference": {
+    "algorithm": "greedy",
+    "precision": "fp32",
+    "use_cache": false,
+    "max_new_tokens": 192,
+    "batch_size": 1,
+    "seed": 1427,
+    "prompt_format": "Pergunta: {prompt}\nResposta:",
+    "truncation": false
+  },
+  "checkpoint_path": "G:\\Meu Drive\\MACHINE LEARNING\\21_FISICA_E_ESTRUTURAS_GPU_V23\\execucoes\\V23_20261112T0916590300_0d1a1f\\trilhas\\estruturas\\selecionado\\passo_00001800\\model.safetensors",
+  "selection_path": "G:\\Meu Drive\\MACHINE LEARNING\\21_FISICA_E_ESTRUTURAS_GPU_V23\\execucoes\\V23_20261112T0916590300_0d1a1f\\trilhas\\estruturas\\SELECAO_CONGELADA.json",
+  "selection_sha256": "ef870e583008da7a9bb630579e9e0430168925501ea07b07df098458abfd6327",
+  "selected_best_round": 5,
+  "selected_status": "ESTAGNACAO_DEV",
+  "selected_trained_stages": [
+    "estruturas_conceitos"
+  ],
+  "selected_fully_exposed_stages": [
+    "estruturas_conceitos"
+  ],
+  "parameters": 14067712,
+  "origin_checkpoint_sha256": "f97e7394e6a09c29a7d457c141fef865516fdd09692e3d9a70b04226bf721dbf",
+  "question_count": 60,
+  "purpose": "diagnostico_de_desenvolvimento",
+  "training_executed": false,
+  "references_supplied_to_model": false,
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "note": "A pasta de exportação pode indicar o passo final; selected_best_round identifica a rodada selecionada.",
+  "run_signature": "0fab2bb562c9be8400ac2ccfa295bb1a78fd3a1460c29c3defe48356036d4105",
+  "run_name": "DIAG_20261112T102357_dd5f56",
+  "created_at": "2026-11-12T10:23:57-03:00",
+  "raw_answers_sha256": "bbd86095e5d8882ffb521058b9ece272ea40f055281f5901e746162eef4dd0c8",
+  "completed_at": "2026-11-12T10:24:01-03:00",
+  "n_answers": 60
+}
